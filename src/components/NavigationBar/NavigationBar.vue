@@ -799,11 +799,7 @@ ${
                               return arr.filter((ele) => ele != value);
                             }
                             await localforage.removeItem(id);
-                            if (prebuilds.length < 1) {
-                              await localforage.setItem('prebuilds', null);
-                            } else {
-                              await localforage.setItem('prebuilds', arrayRemove(prebuilds, id));
-                            }
+                            await localforage.setItem('prebuilds', prebuilds.length < 1 ? null : arrayRemove(prebuilds, id));
                             const Toast = Swal.mixin({
                               toast: true,
                               position: 'top-end',
@@ -853,7 +849,7 @@ ${
                             });
                           } else if (action === 'load') {
                             const token = await localforage.getItem(id);
-                            Blockly.Xml.domToWorkspace(upgradeXml(Blockly.utils.xml.textToDom(token)), this.$store.state.workspace);
+                            Blockly.Xml.domToWorkspace(upgradeXml(Blockly.utils.xml.textToDom(token)), window.blocklyWorkspaceGlobalRef);
                             const Toast = Swal.mixin({
                               toast: true,
                               position: 'top-end',
