@@ -71,7 +71,7 @@ export default (favorites) => {
     <block type="controls_flow_statements">
       <field name="FLOW">BREAK</field>
     </block>
-    <label text="More Options" web-class="boldtext"/>
+    <label text="More Options"/>
     <block type="s4d_forever2">
       <value name="LOG">
         <shadow type="logic_boolean">
@@ -497,9 +497,9 @@ export default (favorites) => {
   </category>
   <category name="Functions" colour="#995ba5" custom="PROCEDURE"/>
   <category name="Collections" colour="#a354b3">
-    <label text="Collections are able to hold data." web-class="boldtext"/>
-    <label text="It's like a list, but you attach a key to the data." web-class="boldtext"/>
-    <label text="You can then grab the data using the key later." web-class="boldtext"/>
+    <label text="Collections are able to hold data."/>
+    <label text="It's like a list, but you attach a key to the data."/>
+    <label text="You can then grab the data using the key later."/>
     <block type="collections_create_new_collection"/>
     <block type="collections_set_to_key_in_collection">
       <value name="VALUE">
@@ -568,8 +568,8 @@ export default (favorites) => {
         </block>
       </value>
     </block>
-    <label text="When storing a collection to a database, it gets converted." web-class="boldtext"/>
-    <label text="This block can be used to bring it back to a usable collection." web-class="boldtext"/>
+    <label text="When storing a collection to a database, it gets converted."/>
+    <label text="This block can be used to bring it back to a usable collection."/>
     <block type="jg_collections_convert_database_collection_to_collection">
       <value name="DBCOLLECT">
         <block type="s4d_get_data_new">
@@ -588,7 +588,7 @@ export default (favorites) => {
     </block>
   </category>
   <category name="Buffers" colour="#AE4FA7">
-    <label text="creating a buffer" web-class="boldtext"/>
+    <label text="creating a buffer"/>
     <block type="gsa_buffer_from_string">
       <value name="string">
         <block type="text">
@@ -608,7 +608,7 @@ export default (favorites) => {
         </block>
       </value>
     </block>
-    <label text="interacting with a buffer" web-class="boldtext"/>
+    <label text="interacting with a buffer"/>
     <block type="gsa_string_from_buffer">
       <value name="string">
         <block type="variables_get" id="{b=P+v5fS/$g}b+*p|(Q">
@@ -678,15 +678,15 @@ export default (favorites) => {
     </block>
   </category>
   <category name="Objects" colour="#BA4A9A">
-    <label text="Objects are similar to collections, but have more functionality." web-class="boldtext"/>
-    <label text="They also don't get converted when saving into a database!" web-class="boldtext"/>
+    <label text="Objects are similar to collections, but have more functionality."/>
+    <label text="They also don't get converted when saving into a database!"/>
     <sep gap="32"/>
-    <label text="Object creation" web-class="boldtext"/>
+    <label text="Object creation"/>
     <block type="gsa_new_object_creator_empty_search_moment_searchMoment"/>
     <block type="gsa_new_object_item_creator_empty_search_moment_searchMoment"/>
     <sep gap="32"/>
     <block type="jg_objects_create_new"/>
-    <label text="Object stuff" web-class="boldtext"/>
+    <label text="Object stuff"/>
     <block type="jg_objects_set_key_to_value_in_object">
       <value name="KEY">
         <shadow type="text">
@@ -735,7 +735,7 @@ export default (favorites) => {
         </block>
       </value>
     </block>
-    <label text="For something like getting the amount of keys in an object..." web-class="boldtext"/>
+    <label text="For something like getting the amount of keys in an object..."/>
     <block type="jg_objects_get_objects_key_names_in_list">
       <value name="OBJECT">
         <block type="variables_get">
@@ -743,7 +743,7 @@ export default (favorites) => {
         </block>
       </value>
     </block>
-    <label text="for working with json" web-class="boldtext"/>
+    <label text="for working with json"/>
     <block type="frost_json_to_string">
       <value name="STRING">
         <block type="variables_get">
@@ -822,7 +822,7 @@ export default (favorites) => {
   </category>
   <sep class="bt"/>
   <category name="Base" colour="#F46580">
-    <label text="%{BKY_MANDATORY_BLOCKS}" web-class="boldtext"/>
+    <label text="%{BKY_MANDATORY_BLOCKS}"/>
     <block type="s4d_login">
       <value name="TOKEN">
         <shadow type="text">
@@ -863,7 +863,7 @@ export default (favorites) => {
     <block type="s4d_set_bot_game"/>
     <block type="s4d_set_bot_stream_text"/>
     <block type="s4d_bot_shutdown"/>
-    <label text="Some more advanced features" web-class="boldtext"/>
+    <label text="Some more advanced features"/>
     <block type="jg_when_ran"/>
     <block type="gsa_async"/>
     <block type="jg_rbs_isRunButton"/>
@@ -872,7 +872,7 @@ export default (favorites) => {
     <block type="cpu"/>
   </category>
   <category name="Messages" colour="#4C97FF">
-    <label text="%{BKY_MESSAGE_RELATED_BLOCKS}" web-class="boldtext"/>
+    <label text="%{BKY_MESSAGE_RELATED_BLOCKS}"/>
     <label text="%{BKY_DETECT_MESSAGES}"/>
     <block type="s4d_on_message"/>
     <block type="jg_event_message_when_a_message_is_recieved_and_author_isnt_a_bot"/>
@@ -926,7 +926,7 @@ export default (favorites) => {
     </block>
     <label text="Attributes of any message"/>
     <block type="jg_messages_value_dropdown_content_of_message"/>
-    <label text="Get attachments on the message" web-class="boldtext"/>
+    <label text="Get attachments on the message"/>
     <block type="jg_attachment_amount_of_attachments_on_message">
       <value name="MESSAGE">
         <shadow type="Message"/>
@@ -1127,7 +1127,7 @@ export default (favorites) => {
     <block type="gsa_set_simple_embed_footer"/>
     <block type="gsa_create_simple_embed_fields"/>
     <block type="gsa_simple_field"/>
-    <label text="Blocks for handling typing" web-class="boldtext"/>
+    <label text="Blocks for handling typing"/>
     <block type="typing_start"/>
     <block type="jg_typing_typing_attribute"/>
   </category>
@@ -1194,14 +1194,14 @@ export default (favorites) => {
     <block type="jose_jg_webhooks_delete_webhook_with_reason"/>
   </category>
   <category name="Joins" colour="#5AD05F">
-    <label text="%{BKY_JOINS_RELATED_BLOCKS}" web-class="boldtext"/>
+    <label text="%{BKY_JOINS_RELATED_BLOCKS}"/>
     <label text="%{BKY_DETECT_JOINS}"/>
     <block type="s4d_on_member_join"/>
     <label text="%{BKY_JOINING_MEMBER_INFORMATIONS}"/>
     <block type="s4d_joining_member"/>
     <block type="s4d_joining_guild"/>
     <label text=" "/>
-    <label text="%{BKY_LEAVES_RELATED_BLOCKS}" web-class="boldtext"/>
+    <label text="%{BKY_LEAVES_RELATED_BLOCKS}"/>
     <label text="%{BKY_DETECT_LEAVES}"/>
     <block type="s4d_on_member_leave"/>
     <label text="%{BKY_LEAVING_MEMBER_INFORMATIONS}"/>
@@ -1209,7 +1209,7 @@ export default (favorites) => {
     <block type="s4d_leaving_guild"/>
   </category>
   <category name="Reactions" colour="#89674A">
-    <label text="%{BKY_REACT_RELATED_BLOCKS}" web-class="boldtext"/>
+    <label text="%{BKY_REACT_RELATED_BLOCKS}"/>
     <label text="%{BKY_DETECT_REACT}"/>
     <block type="s4d_on_react_added"/>
     <block type="s4d_on_react_removed"/>
@@ -1235,9 +1235,9 @@ export default (favorites) => {
       <block type="server_update_vars"/>
     </category>
     <category name="Edited" colour="#e85a66">
-      <label text="Event" web-class="boldtext"/>
+      <label text="Event"/>
       <block type="when_message_is_edited"/>
-      <label text="Event attributes" web-class="boldtext"/>
+      <label text="Event attributes"/>
       <block type="jg_edited_old_new_message"/>
       <block type="jg_messages_value_dropdown_content_of_message"/>
       <block type="redo_maybe_idk_jg_newmsg_edit_date_timestamp_of_message_edit"/>
@@ -1259,7 +1259,7 @@ export default (favorites) => {
       </block>
     </category>
     <category name="Deleted" colour="#a14c22">
-      <label text="%{BKY_DELETED_RELATED_BLOCKS}" web-class="boldtext"/>
+      <label text="%{BKY_DELETED_RELATED_BLOCKS}"/>
       <label text="%{BKY_DELETED_EVENT}"/>
       <block type="s4d_on_deleted"/>
       <label text="%{BKY_MESSAGE_INFORMATIONS}"/>
@@ -1320,7 +1320,7 @@ export default (favorites) => {
       <block type="member"/>
     </category>
     <category name="Bot Added" colour="#a17722">
-      <label text="Blocks for detecting when the bot is added or removed" web-class="boldtext"/>
+      <label text="Blocks for detecting when the bot is added or removed"/>
       <block type="s4d_on_added"/>
       <block type="s4d_on_remove"/>
       <label text="Server information"/>
@@ -1369,7 +1369,7 @@ export default (favorites) => {
   </category>
   <sep class="bt"/>
   <category name="Embeds" colour="#fcca03">
-    <label text="Create a perfect embed" web-class="boldtext" css-container="yourClassName"/>
+    <label text="Create a perfect embed" css-container="yourClassName"/>
     <block type="s4d_embed_create"/>
     <block type="s4d_embed_set_color">
       <value name="COLOUR">
@@ -1439,9 +1439,9 @@ export default (favorites) => {
         </shadow>
       </value>
     </block>
-    <label text="Custom date format: MM-DD-YYYY" web-class="boldtext"/>
+    <label text="Custom date format: MM-DD-YYYY"/>
     <block type="s4d_embed_set_timestamp"/>
-    <label text="Send a perfect embed (use with reply bl)" web-class="boldtext"/>
+    <label text="Send a perfect embed (use with reply bl)"/>
     <block type="s4d_embed_send"/>
   </category>
   <category name="Interactions" colour="#c847ff">
@@ -1449,7 +1449,7 @@ export default (favorites) => {
       <label text="⚠️ Deletes commands set by &quot;Slash Command GUI&quot;! ⚠️"/>
       <label text="Only one &quot;Create slash commands&quot; block should be placed."/>
       <label text="Otherwise, it will break!"/>
-      <label text="You also need to invite your bot with applications.commands enabled!" web-class="boldtext"/>
+      <label text="You also need to invite your bot with applications.commands enabled!"/>
       <block type="frost_slash_register"/>
       <block type="frost_slash_command">
         <value name="NAME">
@@ -1516,15 +1516,15 @@ export default (favorites) => {
     </category>
     <category name="Buttons" colour="#c847ff">
       <category name="AHQ" colour="#c847ff">
-        <label text="Buttons" web-class="boldtext"/>
-        <label text="Event" web-class="boldtext"/>
+        <label text="Buttons"/>
+        <label text="Event"/>
         <block type="on_real_button"/>
-        <label text="Button Information" web-class="boldtext"/>
+        <label text="Button Information"/>
         <block type="id_btn_srv"/>
         <block type="id_btn_ch"/>
         <block type="id_btn_clkr"/>
         <block type="id_btn_ahq"/>
-        <label text="Embed Information" web-class="boldtext"/>
+        <label text="Embed Information"/>
         <block type="embed_send_round">
           <value name="Label">
             <shadow type="text">
@@ -1532,19 +1532,19 @@ export default (favorites) => {
             </shadow>
           </value>
         </block>
-        <label text="Button Actions" web-class="boldtext"/>
+        <label text="Button Actions"/>
         <block type="updte_ahq_button"/>
         <block type="rply_ahq_button"/>
-        <label text="Send button" web-class="boldtext"/>
+        <label text="Send button"/>
         <block type="snd_ahq_button"/>
-        <label text="Button Creation Stuff" web-class="boldtext"/>
+        <label text="Button Creation Stuff"/>
         <block type="make_ahq_button"/>
         <block type="style_ahq_button"/>
         <block type="label_ahq_button"/>
         <block type="emoji_ahq_button"/>
         <block type="url_ahq_button"/>
         <block type="d_ahq_button"/>
-        <label text="⠀" web-class="boldtext"/>
+        <label text="⠀"/>
       </category>
       <category name="Jose" colour="#c847ff">
         <label text="%{BKY_BUTTON_EVENT}"/>
@@ -1564,7 +1564,7 @@ export default (favorites) => {
         <block type="s4d_message_row_block"/>
       </category>
       <category name="MrRedo" colour="#c847ff">
-        <label text="Buttons" web-class="boldtext"/>
+        <label text="Buttons"/>
         <label text="%{BKY_T_EDI}"/>
         <block type="on_button"/>
         <label text="%{BKY_T_BS}"/>
@@ -1620,27 +1620,27 @@ export default (favorites) => {
       <block type="s4d_message_menu_block"/>
     </category>
     <category name="Context Menus" colour="#c847ff">
-      <label text="Context menus" web-class="boldtext"/>
-      <label text="Register context menu" web-class="boldtext"/>
+      <label text="Context menus"/>
+      <label text="Register context menu"/>
       <block type="register_c_m"/>
       <block type="register_c_m_g"/>
-      <label text="Event" web-class="boldtext"/>
+      <label text="Event"/>
       <block type="on_menu"/>
-      <label text="Stuff" web-class="boldtext"/>
+      <label text="Stuff"/>
       <block type="m_name"/>
       <block type="m_member"/>
       <block type="m_channel"/>
       <block type="m_guild"/>
       <block type="c_options"/>
-      <label text="Reply and Edit" web-class="boldtext"/>
+      <label text="Reply and Edit"/>
       <block type="m_reply"/>
       <block type="m_edit"/>
-      <label text="send embed" web-class="boldtext"/>
+      <label text="send embed"/>
       <block type="send_m_embed_string"/>
     </category>
     <category name="Forms" colour="#c847ff">
       <category name="ahq Forms" colour="#c847ff">
-        <label text="Forms" web-class="boldtext"/>
+        <label text="Forms"/>
         <block type="on_real_form"/>
         <block type="embed_send_round">
           <value name="Label">
@@ -1650,7 +1650,7 @@ export default (favorites) => {
           </value>
         </block>
         <block type="ahq_ahq_ahq_modal"/>
-        <label text="Form Info" web-class="boldtext"/>
+        <label text="Form Info"/>
         <block type="id_form_ahq"/>
         <block type="id_textbox_ahq"/>
         <block type="clkr_form_ahq"/>
@@ -1658,16 +1658,16 @@ export default (favorites) => {
         <block type="server_form_ahq"/>
         <block type="reply_ahq_modal_text"/>
         <block type="something_modal"/>
-        <label text="Make Forms" web-class="boldtext"/>
+        <label text="Make Forms"/>
         <block type="make_ahq_modal"/>
         <block type="make_ahq_modal_text"/>
         <block type="style_ahq_modal"/>
-        <label text="Send Forms" web-class="boldtext"/>
+        <label text="Send Forms"/>
         <block type="snd_ahq_modal"/>
-        <label text="⠀" web-class="boldtext"/>
+        <label text="⠀"/>
       </category>
       <category name="redman13 Forms" colour="#c847ff">
-        <label text="use ahq's form blocks for recieve" web-class="boldtext"/>
+        <label text="use ahq's form blocks for recieve"/>
         <block type="gsa_modal_create"/>
         <block type="gsa_modal_text"/>
         <block type="gsa_modal_send"/>
@@ -1693,22 +1693,23 @@ export default (favorites) => {
   </category>
   <category name="Music" colour="#52fc03">
     <category name="Music Lyrics" colour="#4be802">
-      <label text="Find lyrics for music" web-class="boldtext"/>
+      <label text="Find lyrics for music"/>
       <block type="find_lyric_than"/>
       <block type="lyric"/>
     </category>
     <category name="Music Player" colour="#43d400">
-      <label text="Create a perfect music player" web-class="boldtext"/>
-      <label text="Made with discord-music-player DMP" web-class="boldtext"/>
-      <label text="WARNING DON'T USE WITH JOSE MUSIC BLOCKS" web-class="boldtext"/>
-      <label text="Events :D" web-class="boldtext"/>
+      <label text="⚠️ Outdated, probably will not work"/>
+      <label text="Create a perfect music player"/>
+      <label text="Made with discord-music-player DMP"/>
+      <label text="WARNING DON'T USE WITH JOSE MUSIC BLOCKS"/>
+      <label text="Events :D"/>
       <block type="first_track"/>
       <block type="track_start"/>
       <block type="empty"/>
       <block type="kicked"/>
       <block type="queue_error"/>
       <block type="track_added"/>
-      <label text="Blocks :D" web-class="boldtext"/>
+      <label text="Blocks :D"/>
       <block type="discord_connect"/>
       <block type="better_stop"/>
       <block type="better_play"/>
@@ -1720,7 +1721,7 @@ export default (favorites) => {
       <block type="better_loop_queue"/>
       <block type="loop_stop"/>
       <block type="better_volume"/>
-      <label text="Queue info :D" web-class="boldtext"/>
+      <label text="Queue info :D"/>
       <block type="better_song_thumbnail"/>
       <block type="new_track_name"/>
       <block type="added_song_name"/>
@@ -1733,6 +1734,7 @@ export default (favorites) => {
       <block type="song-first"/>
     </category>
     <category name="Discord Player" colour="#3dbf00">
+      <label text="⚠️ Outdated, probably will not work"/>
       <label text="%{BKY_MUSIC_EVENT}"/>
       <block type="s4d_track_playing"/>
       <block type="s4d_track_added"/>
@@ -2130,7 +2132,7 @@ export default (favorites) => {
         <shadow type="s4d_message_member"/>
       </value>
     </block>
-    <label text="This will detect the color of highest role" web-class="boldtext"/>
+    <label text="This will detect the color of highest role"/>
     <block type="member_color"/>
     <label text="Bot information on members or users"/>
     <block type="jg_members_new_list_of_known_ids"/>
@@ -2168,7 +2170,7 @@ export default (favorites) => {
     <block type="fz_lock_emoji"/>
     <block type="fz_unlock_emoji"/>
     <block type="fz_delete_emoji"/>
-    <label text="Detect Emojis in text" web-class="boldtext"/>
+    <label text="Detect Emojis in text"/>
     <block type="jg_emoji_text_regex_list_of_normal_emojis_in_text"/>
     <block type="jg_emoji_text_regex_list_of_custom_emojis_in_text"/>
     <block type="jg_emoji_text_regex_list_of_animated_emojis_in_text"/>
@@ -2337,12 +2339,12 @@ export default (favorites) => {
     </category>
     <category name="Requests" colour="#4c8bff">
       <category name="Simple" colour="#4c79ff">
-        <label text="Want to do cool things with json requests? Check out PooPoo API" web-class="boldtext"/>
-        <label text="https://poopoo-api.vercel.app/" web-class="boldtext"/>
+        <label text="Want to do cool things with json requests? Check out PooPoo API"/>
+        <label text="https://poopoo-api.vercel.app/"/>
         <block type="s4d_http_get_then"/>
         <block type="s4d_get_string_of_data"/>
         <block type="jg_imghttps"/>
-        <label text="For geting buffer data from a website" web-class="boldtext"/>
+        <label text="For geting buffer data from a website"/>
         <block type="gsa_http_get_buffer_then"/>
         <block type="gsa_get_https_response_buffer"/>
       </category>
@@ -2443,7 +2445,7 @@ export default (favorites) => {
   <category name="Applications" colour="#4c79ff">
     <category name="Minecraft" colour="110">
       <category name="Java" colour="120">
-        <label text="Start by grabbing the server to get data from." web-class="boldtext"/>
+        <label text="Start by grabbing the server to get data from."/>
         <block type="jg_minecraft_getjava">
           <value name="IP">
             <block type="text">
@@ -2456,12 +2458,12 @@ export default (favorites) => {
             </block>
           </value>
         </block>
-        <label text="The blocks below will get data from the server." web-class="boldtext"/>
+        <label text="The blocks below will get data from the server."/>
         <block type="jg_minecraft_java_motd"/>
         <block type="jg_minecraft_java_players"/>
         <block type="jg_minecraft_java_version"/>
         <block type="jg_minecraft_java_data"/>
-        <label text="The blocks below will only work if the server has enabled query." web-class="boldtext"/>
+        <label text="The blocks below will only work if the server has enabled query."/>
         <block type="jg_minecraft_queryjava">
           <value name="IP">
             <block type="text">
@@ -2482,8 +2484,8 @@ export default (favorites) => {
         <block type="jg_minecraft_query_data"/>
       </category>
       <category name="Java (RCON)" colour="160">
-        <label text="Run operator commands on your Minecraft Java server." web-class="boldtext"/>
-        <label text="You'll need to enable and setup RCON on your server for these to work." web-class="boldtext"/>
+        <label text="Run operator commands on your Minecraft Java server."/>
+        <label text="You'll need to enable and setup RCON on your server for these to work."/>
         <block type="jg_minecraft_rcon_create_client">
           <value name="IP">
             <block type="text">
@@ -2508,7 +2510,7 @@ export default (favorites) => {
         <block type="jg_minecraft_rcon_command_response"/>
       </category>
       <category name="Bedrock" colour="190">
-        <label text="Start by grabbing the server to get data from." web-class="boldtext"/>
+        <label text="Start by grabbing the server to get data from."/>
         <block type="jg_minecraft_bedrock_get">
           <value name="IP">
             <block type="text">
@@ -2521,7 +2523,7 @@ export default (favorites) => {
             </block>
           </value>
         </block>
-        <label text="The blocks below will get data from the server." web-class="boldtext"/>
+        <label text="The blocks below will get data from the server."/>
         <block type="jg_minecraft_bedrock_motd"/>
         <block type="jg_minecraft_bedrock_players"/>
         <block type="jg_minecraft_bedrock_server_info"/>
@@ -2531,8 +2533,8 @@ export default (favorites) => {
       </category>
     </category>
     <category name="Roblox" colour="0">
-      <label text="Version 1.1 of Roblox Blocks" web-class="boldtext"/>
-      <label text="User info" web-class="boldtext"/>
+      <label text="Version 1.1 of Roblox Blocks"/>
+      <label text="User info"/>
       <block type="jg_roblox_get_user_id_from_username"/>
       <block type="jg_roblox_user_id"/>
       <block type="jg_roblox_get_user_info"/>
@@ -2541,16 +2543,16 @@ export default (favorites) => {
       <block type="jg_roblox_user_thumbnail_info"/>
       <block type="jg_roblox_U2_get_users_avatar_asset_ids"/>
       <block type="jg_roblox_U2_users_avatar_asset_ids"/>
-      <label text="Groups" web-class="boldtext"/>
+      <label text="Groups"/>
       <block type="jg_roblox_get_user_group"/>
       <block type="jg_roblox_group_info"/>
       <block type="jg_roblox_get_group_icon"/>
       <block type="jg_roblox_group_icon"/>
       <block type="jg_roblox_get_user_group_rank"/>
       <block type="jg_roblox_user_group_rank"/>
-      <label text="Blocks that require login" web-class="boldtext"/>
-      <label text="You will need to get your .ROBLOSECURITY cookie for these." web-class="boldtext"/>
-      <label text="You can probably find tutorials online, but make sure to hide the cookie once you have it." web-class="boldtext"/>
+      <label text="Blocks that require login"/>
+      <label text="You will need to get your .ROBLOSECURITY cookie for these."/>
+      <label text="You can probably find tutorials online, but make sure to hide the cookie once you have it."/>
       <block type="jg_roblox_U2_login_with_security_cookie">
         <value name="COOKIE">
           <block type="frost_env">
@@ -2562,7 +2564,7 @@ export default (favorites) => {
           </block>
         </value>
       </block>
-      <label text="The blocks below are marked with a star to show they need a login." web-class="boldtext"/>
+      <label text="The blocks below are marked with a star to show they need a login."/>
       <block type="jg_roblox_U2_currently_logged_in_users"/>
       <block type="jg_roblox_U2_wear_list_of_assets"/>
       <block type="jg_roblox_U2_set_avatar_type"/>
@@ -2584,25 +2586,25 @@ export default (favorites) => {
       <block type="about_user"/>
     </category>
     <category name="Scratch and Github" colour="#1f1f1f">
-      <label text="Github" web-class="boldtext"/>
+      <label text="Github"/>
       <block type="github_get_then"/>
-      <label text="For profile" web-class="boldtext"/>
+      <label text="For profile"/>
       <block type="github_what_stat"/>
-      <label text="" web-class="boldtext"/>
-      <label text="" web-class="boldtext"/>
-      <label text="Scratch" web-class="boldtext"/>
+      <label text=""/>
+      <label text=""/>
+      <label text="Scratch"/>
       <block type="scratch_get_about_then"/>
       <block type="scratch_about_user"/>
     </category>
     <category name="CloudConvert" colour="#3333ff">
-      <label text="API starter" web-class="boldtext"/>
+      <label text="API starter"/>
       <block type="convert_api_code"/>
-      <label text="Main blocks" web-class="boldtext"/>
+      <label text="Main blocks"/>
       <block type="convert_api_task"/>
       <block type="save_api_code"/>
       <block type="convert_api_file"/>
       <block type="send_ahq_converted"/>
-      <label text="Resources" web-class="boldtext"/>
+      <label text="Resources"/>
       <block type="convert_button"/>
       <block type="convert_embed"/>
     </category>
@@ -2621,7 +2623,7 @@ export default (favorites) => {
       <block type="inv_chart_to_url"/>
     </category>
     <category name="Message Games" colour="#5ba58b">
-      <label text="Akinator gamemodes: character, animal, object" web-class="boldtext"/>
+      <label text="Akinator gamemodes: character, animal, object"/>
       <block type="Akinator">
         <value name="MESSAGE">
           <shadow type="aki_gametype"/>
@@ -2814,8 +2816,8 @@ export default (favorites) => {
     </category>
   </category>
   <category name="Securing" colour="#4c61ff">
-    <label text="Output blocks" web-class="boldtext"/>
-    <label text="Securing text" web-class="boldtext"/>
+    <label text="Output blocks"/>
+    <label text="Securing text"/>
     <block type="catsoup_encryption_sha256">
       <value name="encode">
         <shadow type="text">
@@ -2856,7 +2858,7 @@ export default (favorites) => {
       </value>
     </block>
     <block type="create_random_string"/>
-    <label text="Encoding text" web-class="boldtext"/>
+    <label text="Encoding text"/>
     <block type="jg_encode_main">
       <value name="type">
         <shadow type="jg_bDI_encodedecodetype"/>
@@ -2972,20 +2974,20 @@ export default (favorites) => {
       <block type="jg_web_allval"/>
       <block type="jg_web_keycount"/>
       <block type="jg_web_keynumber"/>
-      <label text="Loops" web-class="boldtext"/>
+      <label text="Loops"/>
       <block type="jg_web_foreachkey"/>
       <block type="jg_web_foreachkeyinput"/>
     </category>
     <category name="Images" colour="#fa8100">
       <category name="Image Editing" colour="#e67600">
-        <label text="Creating / Editing an image" web-class="boldtext"/>
-        <label text="Getting started" web-class="boldtext"/>
+        <label text="Creating / Editing an image"/>
+        <label text="Getting started"/>
         <block type="gsa_create_new_jimp_image"/>
         <block type="jg_beginJimp"/>
         <block type="jg_saveJimpageAs"/>
         <block type="gsa_get_jimp_image_buffer"/>
         <block type="gsa_get_jimp_image_buffer_value"/>
-        <label text="Effects and extras" web-class="boldtext"/>
+        <label text="Effects and extras"/>
         <block type="jg_jimp_drawtext"/>
         <block type="jg_jimp_brightnesscontrast"/>
         <block type="jg_jimp_basicE"/>
@@ -3030,7 +3032,7 @@ export default (favorites) => {
         <block type="jg_jimp_getpixel"/>
       </category>
       <category name="Simple Effects" colour="#cf6b00">
-        <label text="Generating simple effects" web-class="boldtext"/>
+        <label text="Generating simple effects"/>
         <block type="1imagepng">
           <mutation divisor_input="true"/>
         </block>
@@ -3042,7 +3044,7 @@ export default (favorites) => {
         <block type="jose_send_image_slash"/>
       </category>
       <category name="Captchas" colour="#b85f00">
-        <label text="Captchas" web-class="boldtext"/>
+        <label text="Captchas"/>
         <block type="create_captcha"/>
         <block type="captcha_image"/>
         <block type="captcha_value"/>
