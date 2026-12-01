@@ -10,7 +10,7 @@ const blockData = {
     {
       type: 'input_value',
       name: 'MEMBER',
-      check: Types.Member
+      check: Types.User
     }
   ],
   colour: '#50a6c9',

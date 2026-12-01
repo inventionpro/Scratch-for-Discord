@@ -3154,7 +3154,7 @@ Blockly.Blocks['jg_express_website_respond_with_text'] = {
         {
           type: 'input_value',
           name: 'TEXT',
-          check: Types.String
+          check: T(Types.String, Types.Number, Types.Boolean)
         }
       ],
       colour: '#4c8eff',

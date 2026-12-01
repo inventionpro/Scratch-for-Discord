@@ -1,7 +1,7 @@
 import * as Blockly from 'blockly/core';
 import { javascriptGenerator } from 'blockly/javascript';
 import { registerRestrictions } from '../../../restrictions';
-import { Types } from '../../types.js';
+import { T, Types } from '../../types.js';
 
 const blockName = 'jg_jimp_qblur';
 const blockData = {
@@ -10,7 +10,7 @@ const blockData = {
     {
       type: 'input_value',
       name: 'blur',
-      check: Types.Number
+      check: T(Types.Number, Types.String)
     }
   ],
   colour: 260,

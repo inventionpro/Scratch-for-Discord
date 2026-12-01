@@ -1,6 +1,6 @@
 import * as Blockly from 'blockly/core';
 import { javascriptGenerator } from 'blockly/javascript';
-import { Types } from '../types.js';
+import { T, Types } from '../types.js';
 
 const blockName = 'create_random_string';
 const blockData = {
@@ -9,12 +9,12 @@ const blockData = {
     {
       type: 'input_value',
       name: 'TEXT',
-      check: Types.Number
+      check: T(Types.Number, Types.String)
     }
   ],
   colour: '195',
   output: Types.String,
-  tooltip: 'if you are reading this you stink',
+  tooltip: 'Creates a truly random string of characters (a-zA-Z0-9)',
   helpUrl: ''
 };
 

@@ -17,7 +17,7 @@ const blockData = {
     {
       type: 'input_value',
       name: 'MEMBER',
-      check: Types.Member
+      check: Types.UserResolve
     }
   ],
   previousStatement: null,
