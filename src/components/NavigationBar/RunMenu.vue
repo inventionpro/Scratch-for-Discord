@@ -1,7 +1,8 @@
 <template>
-  <BNavItem @click="run">
+  <BButton @click="run">
+    <i class="bi bi-pc-display" />
     <i class="bi bi-play" />
-  </BNavItem>
+  </BButton>
 </template>
 
 <script>
@@ -15,7 +16,7 @@ export default {
   name: 'RunMenu',
   methods: {
     async run() {
-      if (!window.webcontainer) window.webcontainer = await WebContainer.boot();
+      window.webcontainer ??= await WebContainer.boot();
       Swal.fire({
         theme: document.querySelector('[data-bs-theme="light"]') ? 'light' : 'dark',
         html: `<h1>Run bot</h1>

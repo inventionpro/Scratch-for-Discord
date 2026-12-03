@@ -39,7 +39,7 @@ const NavExpanded = ref(false);
         <BButton style="border-right-color: #161719; border-radius: 0em" @click="runbot">
           <i class="bi bi-play" />
         </BButton>
-        <RunMenu style="display: none" />
+        <RunMenu style="border-right-color: #161719; border-radius: 0em; display: none" />
         <BButton style="border-right-color: #161719; border-radius: 0em" @click="util">
           <i class="bi bi-gear" />
         </BButton>

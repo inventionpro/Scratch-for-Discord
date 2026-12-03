@@ -8,7 +8,7 @@ import savenload from './save-load';
 
 const app = createApp(App);
 
-import { BNavItem, BNavItemDropdown, BNavbar, BNavbarNav, BNavbarBrand, BNavbarToggle, BButton, BDropdownItem, BDropdownDivider, BCollapse } from 'bootstrap-vue-next';
+import { BNavItem, BNavItemDropdown, BNavbar, BNavbarNav, BNavbarBrand, BNavbarToggle, BButton, BDropdownItem, BDropdownDivider, BCollapse, BBadge } from 'bootstrap-vue-next';
 app.component('BNavItem', BNavItem);
 app.component('BNavItemDropdown', BNavItemDropdown);
 app.component('BNavbar', BNavbar);
@@ -19,6 +19,7 @@ app.component('BButton', BButton);
 app.component('BDropdownItem', BDropdownItem);
 app.component('BDropdownDivider', BDropdownDivider);
 app.component('BCollapse', BCollapse);
+app.component('BBadge', BBadge);
 
 import req from './require';
 

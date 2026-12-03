@@ -1,17 +1,32 @@
 <template>
-  <BNavItem @click="changelog">Changelog</BNavItem>
+  <BNavItem class="position-relative" @click="changelog">
+    Changelog
+    <BBadge v-if="hasNewEntry" variant="danger" class="position-absolute translate-middle start-100 top-0 p-1 rounded-circle">
+      <span class="sr-only">New changelog entry</span>
+    </BBadge>
+  </BNavItem>
 </template>
 
-<script>
+<script setup>
+import { ref, onMounted } from 'vue';
 import Swal from 'sweetalert2';
+import localforage from 'localforage';
 
-export default {
-  name: 'ChangelogMenu',
-  methods: {
-    changelog() {
-      Swal.fire({
-        theme: document.querySelector('[data-bs-theme="light"]') ? 'light' : 'dark',
-        html: `<style>
+const hasNewEntry = ref(false);
+const lastEntryDate = new Date('2026-12-03'); // Use YYYY-MM-DD
+onMounted(async () => {
+  let lastRead = await localforage.getItem('last-changelog-read');
+  hasNewEntry.value = lastRead === null || new Date(lastRead) < lastEntryDate;
+});
+
+function changelog() {
+  if (hasNewEntry.value) {
+    hasNewEntry.value = false;
+    localforage.setItem('last-changelog-read', Date.now());
+  }
+  Swal.fire({
+    theme: document.querySelector('[data-bs-theme="light"]') ? 'light' : 'dark',
+    html: `<style>
   h2, h3 {
     font-weight: bold;
   }
@@ -35,6 +50,11 @@ export default {
     border-radius: 0.25em;
     margin: 0.5em 0;
   }
+  .latest-change ul, .past-changes ul {
+    text-align: start;
+    width: fit-content;
+    margin: auto;
+  }
   details img {
     margin-left: auto;
     margin-right: auto;
@@ -51,13 +71,28 @@ export default {
 <p style="font-weight:bold">Detailed logs are posted in our <a style="color: #5865F2;" href="https://discord.gg/kXyRzypp4e">Discord</a> Server</p>
 <div class="latest-change">
   <div>
-    <time datetime="01/02/2026">01/02/2026 - Inventionpro</time>
-    <h3>Open Beta of nS4D! remember to report bugs <a href="https://discord.com/channels/866689038731313193/1467450198132260905">here</a> (<a href="https://discord.gg/kXyRzypp4e">join server</a>)</h3>
+    <time datetime="03/12/2026">03/12/2026 - Inventionpro</time>
+    <h3>Huge S4D Update!</h3>
+    <p>The bulk of the changes are within the inner workings to allow S4D to be updated into the future.<br>But there are some user facing stuff also! Some highlights:</p>
+    <ul>
+      <li>Discord.js v14</li>
+      <li>Some new blocks</li>
+      <li>Better color picker</li>
+      <li>JS export highlighting</li>
+      <li>Lots of fixes & optimizations</li>
+      <li>Reorganization of menus (plus dark mode support)</li>
+      <li>User examples work again (plus some more sorting)</li>
+    </ul>
+    <p>Report any issues in <a href="https://discord.gg/kXyRzypp4e" target="_blank">our server</a></p>
   </div>
 </div>
 <details>
   <summary class="past-changesBTN">Click here to view past changes</summary>
   <div class="past-changes">
+    <div>
+      <time datetime="01/02/2026">01/02/2026 - Inventionpro</time>
+      <h3>Open Beta of nS4D! remember to report bugs <a href="https://discord.com/channels/866689038731313193/1467450198132260905" target="_blank">here</a> (<a href="https://discord.gg/kXyRzypp4e" target="_blank">join server</a>)</h3>
+    </div>
     <div>
       <time datetime="25/05/2025">25/05/2025 - Inventionpro</time>
       <h3>Updated s4d to newer technologies</h3>
@@ -311,10 +346,8 @@ Please let JeremyGamer13 know if these new blocks are causing problems so he can
     </div>
   </div>
 </details>`,
-        confirmButtonText: '<i class="fa fa-thumbs-up"></i> Great!',
-        confirmButtonAriaLabel: 'Thumbs up, great!'
-      });
-    }
-  }
-};
+    confirmButtonText: '<i class="fa fa-thumbs-up"></i> Great!',
+    confirmButtonAriaLabel: 'Thumbs up, great!'
+  });
+}
 </script>
