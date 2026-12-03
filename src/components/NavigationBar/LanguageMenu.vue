@@ -11,9 +11,6 @@ export default {
   name: 'LanguageMenu',
   methods: {
     changeLanguage(locale) {
-      this.$store.commit('setLocale', {
-        newLocale: locale
-      });
       this.setLanguage(locale);
       this.reloadWorkspace();
     }

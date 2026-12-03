@@ -101,22 +101,11 @@ export default {
       }
     };
   },
-  beforeCreate() {
-    this.$root.$i18n.locale = this.$store.state.blocklyLocale;
-  },
   mounted() {
     console.log('...wait a second... a user?');
     console.log('i gotta tell them!');
     console.log('%cCAREFUL WHAT YOU TYPE IN CONSOLE! %cbarry and johnathan are watching all of your moves...', 'color:#f00;font-family:system-ui;font-size:2rem;font-weight:bold', 'color:#b00;font-family:system-ui;font-size:2rem;font-weight:bold');
     console.log('...');
-    if (!('ScratchNative' in window) && window.parent?.ScratchNative) window.ScratchNative = window.parent.ScratchNative;
-    const blocklyLocale = localStorage.getItem('blocklyLocale');
-    if (blocklyLocale !== null) {
-      this.$store.commit('setLocale', {
-        newLocale: blocklyLocale
-      });
-      this.setLanguage(blocklyLocale);
-    }
   }
 };
 </script>

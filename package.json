@@ -8,9 +8,8 @@
     "serve": "vite preview",
     "dev": "vite",
     "build": "vite build",
-    "pretty": "prettier . --write",
-    "lint": "eslint src/**/*.{js,vue}",
-    "lint-fix": "eslint src/**/*.{js,vue} --fix"
+    "pretty": "prettier . --write && eslint src/**/*.{js,vue} --fix",
+    "lint": "eslint src/**/*.{js,vue}"
   },
   "dependencies": {
     "@blockly/field-grid-dropdown": "^4.0.16",

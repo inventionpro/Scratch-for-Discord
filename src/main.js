@@ -43,13 +43,16 @@ const languages = {
   pt: customLocalePT
 };
 
+let locale = localStorage.getItem('blocklyLocale') ?? (languages[navigator.language.split('-')[0]]?.websiteMessages ? navigator.language.split('-')[0] : 'en');
 const i18n = createI18n({
   legacy: true,
   globalInjection: true,
-  locale: languages[navigator.language.split('-')[0]]?.websiteMessages ? navigator.language.split('-')[0] : 'en',
+  locale,
   fallbackLocale: 'en',
   messages: Object.fromEntries(Object.entries(languages).map((entry) => [entry[0], entry[1].websiteMessages]))
 });
+Blockly.setLocale(blocklyLocale[locale]);
+languages[locale].applyBlocklyLocale();
 
 import toolbox from './toolbox';
 import theme from '@blockly/theme-dark';
@@ -100,6 +103,7 @@ app.mixin({
     },
     setLanguage(locale) {
       if (!languages[locale]) return;
+      localStorage.setItem('blocklyLocale', locale);
       // Change Blockly language for default blocks
       Blockly.setLocale(blocklyLocale[locale]);
       // Change Blockly language for custom blocks

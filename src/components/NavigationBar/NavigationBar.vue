@@ -1,13 +1,8 @@
-<script setup>
-import { ref } from 'vue';
-const NavExpanded = ref(false);
-</script>
-
 <template>
   <BNavbar id="navbar nav-main" toggleable="lg" style="user-select: none" class="navbar-dark bg-dark">
     <BNavbarBrand style="margin: 0">
       <button id="hideAllGuiElements" class="hide-gui-button">
-        <img id="navigationBarS4DImage" src="/scratch.png" width="35" draggable="false">
+        <img id="navigationBarS4DImage" src="/scratch.png" width="35" height="35" draggable="false">
       </button>
       Scratch For Discord
     </BNavbarBrand>
@@ -17,15 +12,15 @@ const NavExpanded = ref(false);
     <BCollapse v-model="NavExpanded" is-nav style="width: 0px">
       <BNavbarNav>
         <CodeModal />
-        <FileMenu style="font-size: small" />
-        <EditMenu style="font-size: small" />
-        <!--<LanguageMenu style="font-size: small"></LanguageMenu>-->
-        <ExamplesMenu style="font-size: small" />
-        <SocialsMenu style="font-size: small" />
-        <DataMenu style="font-size: small" />
-        <ChangelogMenu style="font-size: small" />
-        <ShortcutsMenu style="font-size: small" />
-        <CreditsMenu style="font-size: small" />
+        <FileMenu />
+        <EditMenu />
+        <!--<LanguageMenu />-->
+        <ExamplesMenu />
+        <SocialsMenu />
+        <DataMenu />
+        <ChangelogMenu />
+        <ShortcutsMenu />
+        <CreditsMenu />
       </BNavbarNav>
       <BNavbarNav class="ms-auto flex-row align-items-center">
         <div id="block-counter" style="margin-right: 5px; font-size: 90%">
@@ -33,17 +28,17 @@ const NavExpanded = ref(false);
         </div>
         <BNavItem id="themeSwitchingLD" class="theme-changer" style="width: 32px; height: 32px; margin-top: 2px; margin-right: 5px" @click="changeTheme" />
 
-        <BButton style="max-width: 25dvw; border-right-color: rgb(22, 23, 25); border-radius: 0.25em 0em 0em 0.25em; overflow: hidden; text-overflow: ellipsis">
+        <BButton style="max-width: 20dvw; border-radius: 0.25em 0 0 0.25em; overflow: hidden; text-overflow: ellipsis">
           <span id="docName" style="font-size: smaller; white-space: nowrap" @click="changeFileName">{{ $t('untitled') }}</span>
         </BButton>
-        <BButton style="border-right-color: #161719; border-radius: 0em" @click="runbot">
+        <BButton @click="runbot">
           <i class="bi bi-play" />
         </BButton>
-        <RunMenu style="border-right-color: #161719; border-radius: 0em; display: none" />
-        <BButton style="border-right-color: #161719; border-radius: 0em" @click="util">
+        <RunMenu style="display: none" />
+        <BButton @click="util">
           <i class="bi bi-gear" />
         </BButton>
-        <BButton style="border-radius: 0em; border-top-right-radius: 0.25em; border-bottom-right-radius: 0.25em" @click="exportToCode">
+        <BButton style="border-radius: 0 0.25em 0.25em 0" @click="exportToCode">
           <i class="bi bi-download" />
         </BButton>
       </BNavbarNav>
@@ -51,7 +46,8 @@ const NavExpanded = ref(false);
   </BNavbar>
 </template>
 
-<script>
+<script setup>
+import { ref, getCurrentInstance, onMounted } from 'vue';
 import * as Blockly from 'blockly/core';
 import JSZip from 'jszip';
 import localforage from 'localforage';
@@ -72,117 +68,86 @@ import ShortcutsMenu from './ShortcutsMenu.vue';
 import CreditsMenu from './CreditsMenu.vue';
 import RunMenu from './RunMenu.vue';
 
-export default {
-  name: 'NavBar',
-  components: {
-    CodeModal,
-    FileMenu,
-    EditMenu,
-    //LanguageMenu,
-    ExamplesMenu,
-    SocialsMenu,
-    DataMenu,
-    ChangelogMenu,
-    ShortcutsMenu,
-    CreditsMenu,
-    RunMenu
-  },
-  mounted() {
-    this.$store.commit('setLocale', {
-      newLocale: 'en'
-    });
-    this.setLanguage('en');
-    let url = window.location.href;
-    window.onload = () => {
-      if (url.includes('#snd=')) {
-        let soundlink = url
-          .substring(url.indexOf('#snd=') + 5, url.lastIndexOf('#'))
-          .replaceAll('"', '')
-          .replaceAll('\n', '');
-        const audio = new Audio(soundlink);
-        let audio_played = false;
-        audio.onended = () => {
-          audio.play();
-        };
-        window.onclick = () => {
-          if (!audio_played) if (audio.play()) audio_played = true;
-        };
-      }
-    };
-    document.getElementById('hideAllGuiElements').onclick = () => {
-      const navSpace = document.getElementById('navSpace');
-      const blocklySpace = document.getElementById('blocklySpace');
-      const blocklyToolboxDiv = document.getElementsByClassName('blocklyToolboxDiv').item(0);
-      navSpace.classList.add('hideAllGuiElements');
-      blocklySpace.classList.add('hideAllGuiElements');
-      blocklyToolboxDiv.classList.add('hideAllGuiElements');
-      const showButton = document.createElement('button');
-      showButton.classList.add('show-gui-button');
-      showButton.onclick = () => {
-        navSpace.classList.remove('hideAllGuiElements');
-        blocklySpace.classList.remove('hideAllGuiElements');
-        blocklyToolboxDiv.classList.remove('hideAllGuiElements');
-        showButton.remove();
-        Blockly.svgResize(window.blocklyWorkspaceGlobalRef);
-      };
-      showButton.innerHTML = '<img src="' + window.location.origin + '/scratch.png' + '" width="35" draggable="false">';
-      document.body.append(showButton);
+const NavExpanded = ref(false);
+const instance = getCurrentInstance();
+
+if (localStorage.getItem('theme') == null) localStorage.setItem('theme', 'dark');
+document.querySelector('html').setAttribute('data-bs-theme', localStorage.getItem('theme'));
+
+onMounted(() => {
+  document.getElementById('hideAllGuiElements').onclick = () => {
+    const navSpace = document.getElementById('navSpace');
+    const blocklySpace = document.getElementById('blocklySpace');
+    const blocklyToolboxDiv = document.getElementsByClassName('blocklyToolboxDiv').item(0);
+    navSpace.classList.add('hideAllGuiElements');
+    blocklySpace.classList.add('hideAllGuiElements');
+    blocklyToolboxDiv.classList.add('hideAllGuiElements');
+    const showButton = document.createElement('button');
+    showButton.classList.add('show-gui-button');
+    showButton.onclick = () => {
+      navSpace.classList.remove('hideAllGuiElements');
+      blocklySpace.classList.remove('hideAllGuiElements');
+      blocklyToolboxDiv.classList.remove('hideAllGuiElements');
+      showButton.remove();
       Blockly.svgResize(window.blocklyWorkspaceGlobalRef);
     };
-    if (String(window.location.pathname).replace(/\//gim, '') == 'spooky') {
-      Swal.fire({
-        theme: document.querySelector('[data-bs-theme="light"]') ? 'light' : 'dark',
-        title: 'Warning!',
-        icon: 'warning',
-        text: `Flashing Lights and "jumpscares" appear in this S4D secret. Continue if you are fine with this, and feel free to exit the page now if you aren't.`,
-        confirmButtonText: 'I understand'
-      });
-      function preloadImage(url, appendS4dUrl) {
-        if (appendS4dUrl) url = 'https://scratch-for-discord.com/spooky/' + url;
-        const pl = document.createElement('img');
-        pl.src = url;
-        pl.style.width = '1px';
-        pl.style.height = '1px';
-        pl.style.position = 'absolute';
-        pl.style.left = '0px';
-        pl.style.top = '0px';
-        pl.style.opacity = 0.2;
-        document.body.append(pl);
-      }
-      function preloadAudio(url, appendS4dUrl) {
-        if (appendS4dUrl) url = 'https://scratch-for-discord.com/spooky/' + url;
-        const pl = document.createElement('audio');
-        pl.preload = 'auto';
-        pl.style.width = '1px';
-        pl.style.height = '1px';
-        pl.style.position = 'absolute';
-        pl.style.left = '0px';
-        pl.style.top = '0px';
-        pl.style.opacity = 0.1;
-        pl.innerHTML = '<source src="' + url + '">';
-        document.body.append(pl);
-      }
-      ['emptyObject_inVent.png', 'emptyObject.gif', 'glitch1.png', 'glitch2.png', 'gottenThread_inVent.png', 'gottenThread.gif', 'history.gif', 'night2.png', 'office_door_left.png', 'office_door_right.png', 'office_shine.png', 'office_unlit.png', 'power.png', 'powerMeter_back.png', 'powerMeter_filled.png', 'static.gif'].forEach((img) => {
-        preloadImage(img, true);
-      });
-      preloadAudio('glitchare.mp3', true);
+    showButton.innerHTML = '<img src="/scratch.png" width="35" height="35" draggable="false">';
+    document.body.append(showButton);
+    Blockly.svgResize(window.blocklyWorkspaceGlobalRef);
+  };
+  if (String(window.location.pathname).replace(/\//gim, '') == 'spooky') {
+    Swal.fire({
+      theme: document.querySelector('[data-bs-theme="light"]') ? 'light' : 'dark',
+      title: 'Warning!',
+      icon: 'warning',
+      text: `Flashing Lights and "jumpscares" appear in this S4D secret. Continue if you are fine with this, and feel free to exit the page now if you aren't.`,
+      confirmButtonText: 'I understand'
+    });
+    function preloadImage(url, appendS4dUrl) {
+      if (appendS4dUrl) url = 'https://scratch-for-discord.com/spooky/' + url;
+      const pl = document.createElement('img');
+      pl.src = url;
+      pl.style.width = '1px';
+      pl.style.height = '1px';
+      pl.style.position = 'absolute';
+      pl.style.left = '0px';
+      pl.style.top = '0px';
+      pl.style.opacity = 0.2;
+      document.body.append(pl);
     }
-  },
-  methods: {
-    exportToCode() {
-      console.log('barry: hey what file do you want to download?');
-      console.log('johnathan: dude they cant hear us'); // The voices, im starting to hear them -inv
-      console.log('barry: oh right i forgot');
-      function getWorkspaceProblems(workspace) {
-        let problems = [];
-        let blockProblems = [];
-        let allBlocks = workspace.getAllBlocks();
-        if (!allBlocks.some((block) => block.type === 's4d_login')) problems.push(`<li>The <b>Connect to Discord</b> block is missing.</li>`);
-        allBlocks.forEach((block) => {
-          if (block.warning) blockProblems.push(`<li>${block.warning.getText()}</li>`);
-        });
-        if (problems.length + blockProblems.length < 1) return '';
-        return `<h3>Hold up!</h3>
+    function preloadAudio(url, appendS4dUrl) {
+      if (appendS4dUrl) url = 'https://scratch-for-discord.com/spooky/' + url;
+      const pl = document.createElement('audio');
+      pl.preload = 'auto';
+      pl.style.width = '1px';
+      pl.style.height = '1px';
+      pl.style.position = 'absolute';
+      pl.style.left = '0px';
+      pl.style.top = '0px';
+      pl.style.opacity = 0.1;
+      pl.innerHTML = '<source src="' + url + '">';
+      document.body.append(pl);
+    }
+    ['emptyObject_inVent.png', 'emptyObject.gif', 'glitch1.png', 'glitch2.png', 'gottenThread_inVent.png', 'gottenThread.gif', 'history.gif', 'night2.png', 'office_door_left.png', 'office_door_right.png', 'office_shine.png', 'office_unlit.png', 'power.png', 'powerMeter_back.png', 'powerMeter_filled.png', 'static.gif'].forEach((img) => {
+      preloadImage(img, true);
+    });
+    preloadAudio('glitchare.mp3', true);
+  }
+});
+function exportToCode() {
+  console.log('barry: hey what file do you want to download?');
+  console.log('johnathan: dude they cant hear us'); // The voices, im starting to hear them -inv
+  console.log('barry: oh right i forgot');
+  function getWorkspaceProblems(workspace) {
+    let problems = [];
+    let blockProblems = [];
+    let allBlocks = workspace.getAllBlocks();
+    if (!allBlocks.some((block) => block.type === 's4d_login')) problems.push(`<li>The <b>Connect to Discord</b> block is missing.</li>`);
+    allBlocks.forEach((block) => {
+      if (block.warning) blockProblems.push(`<li>${block.warning.getText()}</li>`);
+    });
+    if (problems.length + blockProblems.length < 1) return '';
+    return `<h3>Hold up!</h3>
 <p>Some problems on the workspace need to be solved to get a working download.</p>
 <ul style="text-align:left">
   ${problems.join('')}
@@ -199,11 +164,11 @@ ${
 }
 <b style="color:red">If you continue with the download, the bot may not work correctly!</b>
 <br><br>`;
-      }
-      Swal.fire({
-        theme: document.querySelector('[data-bs-theme="light"]') ? 'light' : 'dark',
-        title: 'Download your bot?',
-        html: `${getWorkspaceProblems(this.$store.state.workspace)}
+  }
+  Swal.fire({
+    theme: document.querySelector('[data-bs-theme="light"]') ? 'light' : 'dark',
+    title: 'Download your bot?',
+    html: `${getWorkspaceProblems(instance.proxy.$store.state.workspace)}
 <input type="checkbox" id="file-index" checked>
 <label for="file-index">index.js</label>
 <input type="checkbox" id="file-json" checked>
@@ -228,52 +193,52 @@ ${
     <li>Your bot is started!</li>
   </ol>
 </details>`,
-        showCancelButton: true,
-        confirmButtonText: 'Download',
-        cancelButtonText: 'Cancel'
-      }).then(async (result) => {
-        if (!result.isConfirmed) {
-          console.log('barry: nvm lol');
-          return;
-        }
-        const zip = new JSZip();
-        let index = document.getElementById('file-index').checked;
-        let json = document.getElementById('file-json').checked;
-        let blocks = document.getElementById('file-blocks').checked;
-        if (index) {
-          console.log('barry: hey can you go grab their code');
-          console.log('johnathan: ok');
-          const javascriptContent = beautify.js(this.getWorkspaceCode(), {
-            indent_size: 2,
-            max_preserve_newlines: 2,
-            preserve_newlines: true,
-            break_chained_methods: true,
-            brace_style: 'collapse,preserve-inline',
-            space_before_conditional: true,
-            space_in_empty_paren: true
-          });
-          if (javascriptContent.includes('queue.join') && javascriptContent.includes('queue.connect')) {
-            Swal.fire({
-              theme: document.querySelector('[data-bs-theme="light"]') ? 'light' : 'dark',
-              title: 'Sorry, but Retro and Jose music blocks do not work together.',
-              icon: 'error'
-            });
-            return;
-          }
-          zip.file('index.js', javascriptContent);
-          console.log('johnathan: done');
-        }
-        if (json) {
-          console.log('johnathan: hey can you grab the packages');
-          console.log('barry: on it');
-          let requires = [`"discord.js": "^14.26.2",`, `"process":"^0.11.10",`, `"easy-json-database": "^1.5.0",`, `"discord-logs": "^2.2.1",`];
-          let oldrequires = await localforage.getItem('requires');
-          r(requires, oldrequires);
-          let requireUsed = requires.join('\n');
-          if (requireUsed.charAt(requireUsed.length - 1) == ',') requireUsed = requireUsed.substring(0, requireUsed.length - 1);
-          zip.file(
-            'package.json',
-            `{
+    showCancelButton: true,
+    confirmButtonText: 'Download',
+    cancelButtonText: 'Cancel'
+  }).then(async (result) => {
+    if (!result.isConfirmed) {
+      console.log('barry: nvm lol');
+      return;
+    }
+    const zip = new JSZip();
+    let index = document.getElementById('file-index').checked;
+    let json = document.getElementById('file-json').checked;
+    let blocks = document.getElementById('file-blocks').checked;
+    if (index) {
+      console.log('barry: hey can you go grab their code');
+      console.log('johnathan: ok');
+      const javascriptContent = beautify.js(instance.proxy.getWorkspaceCode(), {
+        indent_size: 2,
+        max_preserve_newlines: 2,
+        preserve_newlines: true,
+        break_chained_methods: true,
+        brace_style: 'collapse,preserve-inline',
+        space_before_conditional: true,
+        space_in_empty_paren: true
+      });
+      if (javascriptContent.includes('queue.join') && javascriptContent.includes('queue.connect')) {
+        Swal.fire({
+          theme: document.querySelector('[data-bs-theme="light"]') ? 'light' : 'dark',
+          title: 'Sorry, but Retro and Jose music blocks do not work together.',
+          icon: 'error'
+        });
+        return;
+      }
+      zip.file('index.js', javascriptContent);
+      console.log('johnathan: done');
+    }
+    if (json) {
+      console.log('johnathan: hey can you grab the packages');
+      console.log('barry: on it');
+      let requires = [`"discord.js": "^14.26.2",`, `"process":"^0.11.10",`, `"easy-json-database": "^1.5.0",`, `"discord-logs": "^2.2.1",`];
+      let oldrequires = await localforage.getItem('requires');
+      r(requires, oldrequires);
+      let requireUsed = requires.join('\n');
+      if (requireUsed.charAt(requireUsed.length - 1) == ',') requireUsed = requireUsed.substring(0, requireUsed.length - 1);
+      zip.file(
+        'package.json',
+        `{
   "name": "scratch-for-discord-bot",
   "version": "1.0.0",
   "main": "index.js",
@@ -285,494 +250,494 @@ ${
     ${requireUsed}
   }
 }`
-          );
-          console.log('barry: done');
-        }
-        if (blocks) {
-          console.log('barry: im gonna start getting their blocks');
-          console.log('johnathan: ok');
-          const xmlContent = Blockly.Xml.domToPrettyText(Blockly.Xml.workspaceToDom(this.$store.state.workspace));
-          zip.file('blocks.xml', xmlContent);
-          console.log('barry: finished');
-        }
+      );
+      console.log('barry: done');
+    }
+    if (blocks) {
+      console.log('barry: im gonna start getting their blocks');
+      console.log('johnathan: ok');
+      const xmlContent = Blockly.Xml.domToPrettyText(Blockly.Xml.workspaceToDom(instance.proxy.$store.state.workspace));
+      zip.file('blocks.xml', xmlContent);
+      console.log('barry: finished');
+    }
 
-        zip
-          .generateAsync({
-            type: 'blob'
-          })
-          .then((blob) => {
-            const a = document.createElement('a');
-            a.style = 'display: none';
-            document.body.appendChild(a);
-            const url = window.URL.createObjectURL(blob);
-            a.href = url;
-            a.download = `${encodeURIComponent(document.getElementById('docName').textContent).replaceAll('%20', ' ')}.zip`;
-            a.click();
-            window.URL.revokeObjectURL(url);
-            document.body.removeChild(a);
-          });
-        console.log('barry: welp guess we are done');
-        console.log('johnathan: lets get back to work, shall we?');
+    zip
+      .generateAsync({
+        type: 'blob'
+      })
+      .then((blob) => {
+        const a = document.createElement('a');
+        a.style = 'display: none';
+        document.body.appendChild(a);
+        const url = window.URL.createObjectURL(blob);
+        a.href = url;
+        a.download = `${encodeURIComponent(document.getElementById('docName').textContent).replaceAll('%20', ' ')}.zip`;
+        a.click();
+        window.URL.revokeObjectURL(url);
+        document.body.removeChild(a);
       });
-    },
-    async util() {
-      if (String(window.location.pathname).replace(/\//gim, '') == 'spooky') {
-        const random = Math.floor(Math.random() * 6);
-        if (random != 0) {
-          const audio = new Audio('https://scratch-for-discord.com/spooky/button_jam.wav');
-          audio.play();
-        } else {
-          function delay(ms) {
-            return new Promise((resolve) => {
-              setTimeout(resolve, ms);
-            });
-          }
-          let GAMESCORE = 0;
-          const parentDiv = document.createElement('div'); // set the div responsible for holding all the elements the game uses
-          document.body.append(parentDiv);
-          // comment code inbetween this and the next comment to remove div sizing
-          parentDiv.style.position = 'absolute';
-          parentDiv.style.left = '0px';
-          parentDiv.style.top = '0px';
-          parentDiv.style.width = '100%';
-          parentDiv.style.height = '100%';
-          parentDiv.style.zIndex = 999999;
-          // div sizing stuff above
-          parentDiv.style.backgroundColor = 'black';
-          parentDiv.style.color = 'white';
-          // silly little camera sound
-          const nightStartingSound = new Audio('https://scratch-for-discord.com/spooky/camera_flip.mp3');
-          nightStartingSound.play();
-          const nightText = document.createElement('img');
-          nightText.style.position = 'absolute';
-          nightText.style.left = '40%';
-          nightText.style.top = 'calc(50% - 30px)';
-          nightText.src = 'https://scratch-for-discord.com/spooky/night2.png';
-          nightText.height = 60;
-          parentDiv.append(nightText);
-          for (let i = 1; i < 3; i++) {
-            const glitch = document.createElement('img');
-            glitch.style.position = 'absolute';
-            glitch.style.left = '0px';
-            glitch.style.top = '0px';
-            glitch.style.width = '100%';
-            glitch.style.height = '100%';
-            glitch.src = 'https://scratch-for-discord.com/spooky/glitch' + i + '.png';
-            parentDiv.append(glitch);
-            await delay(135);
-            glitch.remove();
-          }
-          await delay(3000);
-          let powerLevel = 100;
-          let generatorEnabled = false;
-          nightText.remove();
-          const office = document.createElement('img');
-          office.style.position = 'absolute';
-          office.style.left = '0px';
-          office.style.top = '0px';
-          office.style.width = '100%';
-          office.style.height = '100%';
-          office.src = 'https://scratch-for-discord.com/spooky/office_unlit.png';
-          parentDiv.append(office);
-          const blocks = {};
-          blocks.emptyObject = {
-            acting: false,
-            inVent: false,
-            anger: 1,
-            waitingForVentOpen: false,
-            jumpscare: () => playJumpscare('emptyObject'),
-            displayMyself: () => {
-              blocks.emptyObject.element.style.display = 'none';
-              if (blocks.emptyObject.inVent) blocks.emptyObject.element.style.display = 'inherit';
-            },
-            actionsInterval: setInterval(() => {
-              if (blocks.emptyObject.acting) return;
-              if (Math.round(Math.random() * (439 / blocks.emptyObject.anger)) == 0) {
-                blocks.emptyObject.acting = true;
-                blocks.emptyObject.inVent = true;
-                blocks.emptyObject.waitingForVentOpen = true;
-                blocks.emptyObject.displayMyself();
-                setTimeout(() => {
-                  if (!office.doors.left.closed) return blocks.emptyObject.jumpscare();
-                  blocks.emptyObject.waitingForVentOpen = false;
-                  blocks.emptyObject.inVent = false;
-                  blocks.emptyObject.displayMyself();
-                  setTimeout(() => {
-                    blocks.emptyObject.acting = false;
-                  }, 2380);
-                }, 2700);
-              }
-            }, 50)
-          };
-          blocks.emptyObject.element = document.createElement('img');
-          blocks.emptyObject.element.style.position = 'absolute';
-          blocks.emptyObject.element.style.left = '6%';
-          blocks.emptyObject.element.style.top = '70%';
-          blocks.emptyObject.element.style.width = '15%';
-          blocks.emptyObject.element.style.height = '12%';
+    console.log('barry: welp guess we are done');
+    console.log('johnathan: lets get back to work, shall we?');
+  });
+}
+async function util() {
+  if (String(window.location.pathname).replace(/\//gim, '') == 'spooky') {
+    const random = Math.floor(Math.random() * 6);
+    if (random != 0) {
+      const audio = new Audio('https://scratch-for-discord.com/spooky/button_jam.wav');
+      audio.play();
+    } else {
+      function delay(ms) {
+        return new Promise((resolve) => {
+          setTimeout(resolve, ms);
+        });
+      }
+      let GAMESCORE = 0;
+      const parentDiv = document.createElement('div'); // set the div responsible for holding all the elements the game uses
+      document.body.append(parentDiv);
+      // comment code inbetween this and the next comment to remove div sizing
+      parentDiv.style.position = 'absolute';
+      parentDiv.style.left = '0px';
+      parentDiv.style.top = '0px';
+      parentDiv.style.width = '100%';
+      parentDiv.style.height = '100%';
+      parentDiv.style.zIndex = 999999;
+      // div sizing stuff above
+      parentDiv.style.backgroundColor = 'black';
+      parentDiv.style.color = 'white';
+      // silly little camera sound
+      const nightStartingSound = new Audio('https://scratch-for-discord.com/spooky/camera_flip.mp3');
+      nightStartingSound.play();
+      const nightText = document.createElement('img');
+      nightText.style.position = 'absolute';
+      nightText.style.left = '40%';
+      nightText.style.top = 'calc(50% - 30px)';
+      nightText.src = 'https://scratch-for-discord.com/spooky/night2.png';
+      nightText.height = 60;
+      parentDiv.append(nightText);
+      for (let i = 1; i < 3; i++) {
+        const glitch = document.createElement('img');
+        glitch.style.position = 'absolute';
+        glitch.style.left = '0px';
+        glitch.style.top = '0px';
+        glitch.style.width = '100%';
+        glitch.style.height = '100%';
+        glitch.src = 'https://scratch-for-discord.com/spooky/glitch' + i + '.png';
+        parentDiv.append(glitch);
+        await delay(135);
+        glitch.remove();
+      }
+      await delay(3000);
+      let powerLevel = 100;
+      let generatorEnabled = false;
+      nightText.remove();
+      const office = document.createElement('img');
+      office.style.position = 'absolute';
+      office.style.left = '0px';
+      office.style.top = '0px';
+      office.style.width = '100%';
+      office.style.height = '100%';
+      office.src = 'https://scratch-for-discord.com/spooky/office_unlit.png';
+      parentDiv.append(office);
+      const blocks = {};
+      blocks.emptyObject = {
+        acting: false,
+        inVent: false,
+        anger: 1,
+        waitingForVentOpen: false,
+        jumpscare: () => playJumpscare('emptyObject'),
+        displayMyself: () => {
           blocks.emptyObject.element.style.display = 'none';
-          blocks.emptyObject.element.src = 'https://scratch-for-discord.com/spooky/emptyObject_inVent.png';
-          parentDiv.append(blocks.emptyObject.element);
-          blocks.gottenThread = {
-            acting: false,
-            inVent: false,
-            anger: 1,
-            waitingForVentOpen: false,
-            jumpscare: () => playJumpscare('gottenThread'),
-            displayMyself: () => {
-              blocks.gottenThread.element.style.display = 'none';
-              if (blocks.gottenThread.inVent) blocks.gottenThread.element.style.display = 'inherit';
-            },
-            actionsInterval: setInterval(() => {
-              if (blocks.gottenThread.acting) return;
-              if (Math.round(Math.random() * (560 / blocks.gottenThread.anger)) == 0) {
-                blocks.gottenThread.acting = true;
-                blocks.gottenThread.inVent = true;
-                blocks.gottenThread.waitingForVentOpen = true;
-                blocks.gottenThread.displayMyself();
-                setTimeout(() => {
-                  if (!office.doors.right.closed) return blocks.gottenThread.jumpscare();
-                  blocks.gottenThread.waitingForVentOpen = false;
-                  blocks.gottenThread.inVent = false;
-                  blocks.gottenThread.displayMyself();
-                  setTimeout(() => {
-                    blocks.gottenThread.acting = false;
-                  }, 1450);
-                }, 4000);
-              }
-            }, 50)
-          };
-          blocks.gottenThread.element = document.createElement('img');
-          blocks.gottenThread.element.style.position = 'absolute';
-          blocks.gottenThread.element.style.left = '77%';
-          blocks.gottenThread.element.style.top = '71%';
-          blocks.gottenThread.element.style.width = '16%';
-          blocks.gottenThread.element.style.height = '12%';
-          blocks.gottenThread.element.style.display = 'none';
-          blocks.gottenThread.element.src = 'https://scratch-for-discord.com/spooky/gottenThread_inVent.png';
-          parentDiv.append(blocks.gottenThread.element);
-          // lmao what are you talking about all of my code is perfectly readable
-          // i have no idea what you mean by countless objects inside of other objects
-          // literally the same thing over and over again
-          // and 90% of the code just being me creating html elements
-          // this is totally just the best way to do things bro
-          office.doors = {};
-          office.doors.left = document.createElement('img');
-          office.doors.left.closed = false;
-          office.doors.left.src = 'https://scratch-for-discord.com/spooky/office_door_left.png';
-          office.doors.left.style.display = 'none';
-          office.doors.left.style.position = 'absolute';
-          office.doors.left.style.left = '0px';
-          office.doors.left.style.top = '0px';
-          office.doors.left.style.width = '100%';
-          office.doors.left.style.height = '100%';
-          office.doors.right = document.createElement('img');
-          office.doors.right.closed = false;
-          office.doors.right.src = 'https://scratch-for-discord.com/spooky/office_door_right.png';
-          office.doors.right.style.display = 'none';
-          office.doors.right.style.position = 'absolute';
-          office.doors.right.style.left = '0px';
-          office.doors.right.style.top = '0px';
-          office.doors.right.style.width = '100%';
-          office.doors.right.style.height = '100%';
-          parentDiv.append(office.doors.left);
-          parentDiv.append(office.doors.right);
-          const officeShine = document.createElement('img');
-          officeShine.style.position = 'absolute';
-          officeShine.style.left = '0px';
-          officeShine.style.top = '0px';
-          officeShine.style.width = '100%';
-          officeShine.style.height = '100%';
-          officeShine.style.opacity = 0.3607;
-          officeShine.src = 'https://scratch-for-discord.com/spooky/office_shine.png';
-          parentDiv.append(officeShine);
-          const officeDarkener = document.createElement('div');
-          officeDarkener.style.backgroundColor = 'black';
-          officeDarkener.style.position = 'absolute';
-          officeDarkener.style.left = '0px';
-          officeDarkener.style.top = '0px';
-          officeDarkener.style.width = '100%';
-          officeDarkener.style.height = '100%';
-          officeDarkener.style.opacity = 0.6431;
-          parentDiv.append(officeDarkener);
-          office.doors.left.clickableButton = document.createElement('button');
-          office.doors.left.clickableButton.style.opacity = 0;
-          office.doors.left.clickableButton.style.position = 'absolute';
-          office.doors.left.clickableButton.style.left = '6%';
-          office.doors.left.clickableButton.style.top = '62%';
-          office.doors.left.clickableButton.style.width = '9%';
-          office.doors.left.clickableButton.style.height = '27%';
-          office.doors.right.clickableButton = document.createElement('button');
-          office.doors.right.clickableButton.style.opacity = 0;
-          office.doors.right.clickableButton.style.position = 'absolute';
-          office.doors.right.clickableButton.style.left = '85%';
-          office.doors.right.clickableButton.style.top = '64%';
-          office.doors.right.clickableButton.style.width = '9%';
-          office.doors.right.clickableButton.style.height = '27%';
-          office.doors.updateDoor = (bitSide, closed) => {
-            if (bitSide == 0) {
-              if (office.doors.left.closed != closed) {
-                const closeSound = new Audio('https://scratch-for-discord.com/spooky/vent_door_update.mp3');
-                closeSound.play();
-              }
-            } else {
-              if (office.doors.right.closed != closed) {
-                const closeSound = new Audio('https://scratch-for-discord.com/spooky/vent_door_update.mp3');
-                closeSound.play();
-              }
-            }
-            if (bitSide == 0) {
-              office.doors.left.closed = closed;
-              office.doors.left.style.display = closed ? 'inherit' : 'none';
-              blocks.emptyObject.element.style.display = 'none';
-              if (blocks.emptyObject.inVent && !closed) blocks.emptyObject.element.style.display = 'inherit';
-              if (!closed && blocks.emptyObject.waitingForVentOpen) blocks.emptyObject.jumpscare();
-            } else {
-              office.doors.right.closed = closed;
-              office.doors.right.style.display = closed ? 'inherit' : 'none';
-              blocks.gottenThread.element.style.display = 'none';
-              if (blocks.gottenThread.inVent && !closed) blocks.gottenThread.element.style.display = 'inherit';
-              if (!closed && blocks.gottenThread.waitingForVentOpen) blocks.gottenThread.jumpscare();
-            }
-          };
-          office.doors.left.clickableButton.onclick = () => {
-            if (powerLevel <= 0 || generatorEnabled) {
-              const audio = new Audio('https://scratch-for-discord.com/spooky/button_jam.wav');
-              return audio.play();
-            }
-            office.doors.updateDoor(0, !office.doors.left.closed);
-          };
-          office.doors.right.clickableButton.onclick = () => {
-            if (powerLevel <= 0 || generatorEnabled) {
-              const audio = new Audio('https://scratch-for-discord.com/spooky/button_jam.wav');
-              return audio.play();
-            }
-            office.doors.updateDoor(1, !office.doors.right.closed);
-          };
-          parentDiv.append(office.doors.left.clickableButton);
-          parentDiv.append(office.doors.right.clickableButton);
-          const fanSound = new Audio('https://scratch-for-discord.com/spooky/fan.mp3');
-          fanSound.loop = true;
-          fanSound.play();
-          const funnyButton = document.createElement('button');
-          funnyButton.style.position = 'absolute';
-          funnyButton.style.left = '28%';
-          funnyButton.style.top = '22%';
-          funnyButton.style.width = '5%';
-          funnyButton.style.height = '4%';
-          funnyButton.style.opacity = 0;
-          parentDiv.append(funnyButton);
-          funnyButton.onclick = () => {
-            const funny = new Audio('https://scratch-for-discord.com/spooky/fard.mp3');
-            funny.play();
-          };
-          const powerMeter = document.createElement('div');
-          powerMeter.style.position = 'absolute';
-          powerMeter.style.left = '3%';
-          powerMeter.style.bottom = '3%';
-          powerMeter.style.width = '30%';
-          powerMeter.style.height = '8%';
-          powerMeter.style.backgroundColor = 'black';
-          parentDiv.append(powerMeter);
-          powerMeter.filling = document.createElement('img');
-          powerMeter.filling.style.position = 'absolute';
-          powerMeter.filling.style.left = '1%';
-          powerMeter.filling.style.top = '7%';
-          powerMeter.filling.style.width = '98%';
-          powerMeter.filling.style.height = '86%';
-          powerMeter.filling.style.zIndex = 500;
-          powerMeter.filling.src = 'https://scratch-for-discord.com/spooky/powerMeter_filled.png';
-          powerMeter.append(powerMeter.filling);
-          powerMeter.text = document.createElement('img');
-          powerMeter.text.style.position = 'absolute';
-          powerMeter.text.style.left = '2%';
-          powerMeter.text.style.top = '24%';
-          powerMeter.text.style.height = 'calc(100% - (' + powerMeter.text.style.top + ' * 2))';
-          powerMeter.text.style.zIndex = 600;
-          powerMeter.text.src = 'https://scratch-for-discord.com/spooky/power.png';
-          powerMeter.append(powerMeter.text);
-          const generatorButton = document.createElement('button');
-          generatorButton.style.position = 'absolute';
-          generatorButton.style.left = '47.28%';
-          generatorButton.style.top = '67%';
-          generatorButton.style.width = '4.4%';
-          generatorButton.style.height = '2%';
-          generatorButton.style.opacity = 0;
-          parentDiv.append(generatorButton);
-          const generatorRunningSound = new Audio('https://scratch-for-discord.com/spooky/generatorPowering.mp3');
-          generatorRunningSound.loop = true;
-          generatorButton.onclick = () => {
-            office.doors.updateDoor(0, false);
-            office.doors.updateDoor(1, false);
-            if (powerLevel <= 0) {
-              const audio = new Audio('https://scratch-for-discord.com/spooky/button_jam.wav');
-              return audio.play();
-            }
-            generatorEnabled = !generatorEnabled;
-            if (generatorEnabled) generatorRunningSound.play();
-            else generatorRunningSound.pause();
-            const click = new Audio('https://scratch-for-discord.com/spooky/click.mp3');
-            click.play();
-          };
-          powerMeter.filling.render = () => {
-            powerMeter.filling.style.width = (powerLevel / 100) * 98 + '%';
-          };
-          const powerDecreaseInterval = setInterval(() => {
-            GAMESCORE++;
-            blocks.emptyObject.anger += 0.021;
-            blocks.gottenThread.anger += 0.013;
-            powerLevel -= 1;
-            if (office.doors.left.closed) powerLevel -= 1;
-            GAMESCORE++;
-            if (office.doors.right.closed) powerLevel -= 1;
-            GAMESCORE++;
-            if (powerLevel < 0) powerLevel = 0;
-            powerMeter.filling.render();
-            if (powerLevel > 0) return;
-            fanSound.pause();
-            clearInterval(blocks.emptyObject.actionsInterval);
-            clearInterval(blocks.gottenThread.actionsInterval);
-            const powerDownsound = new Audio('https://scratch-for-discord.com/spooky/powerout.mp3');
-            powerDownsound.play();
-            officeDarkener.style.opacity = 0.9672;
-            officeDarkener.style.zIndex = 1000000;
-            office.doors.updateDoor(0, false);
-            office.doors.updateDoor(1, false);
-            clearInterval(powerDecreaseInterval);
-            setTimeout(
-              () => {
-                powerDownsound.pause();
-                playJumpscare('history');
-              },
-              Math.round(Math.random() * 10000)
-            );
-          }, 4000);
-          setInterval(() => {
-            if (!generatorEnabled) return;
-            powerLevel += 1;
-            if (powerLevel > 100) powerLevel = 100;
-            powerMeter.filling.render();
-            GAMESCORE++;
-            blocks.emptyObject.anger += 0.1;
-            blocks.gottenThread.anger += 0.023;
-          }, 500);
-          let alreadyLosing = false;
-          function playJumpscare(character) {
-            if (alreadyLosing) return;
-            alreadyLosing = true;
-            clearInterval(blocks.emptyObject.actionsInterval);
-            clearInterval(blocks.gottenThread.actionsInterval);
-            GAMESCORE += 20;
-            const STATICIMAGE = document.createElement('img');
-            STATICIMAGE.style.width = '1px';
-            STATICIMAGE.style.height = '1px';
-            STATICIMAGE.style.position = 'absolute';
-            STATICIMAGE.style.left = '0px';
-            STATICIMAGE.style.top = '0px';
-            STATICIMAGE.style.zIndex = 100000002;
-            STATICIMAGE.src = 'https://scratch-for-discord.com/spooky/static.gif';
-            parentDiv.append(STATICIMAGE);
-            let gif = '';
-            let lastForMS = 0;
-            switch (character) {
-              case 'history':
-                gif = 'https://scratch-for-discord.com/spooky/history.gif';
-                lastForMS = 547;
-                break;
-              case 'emptyObject':
-                gif = 'https://scratch-for-discord.com/spooky/emptyObject.gif';
-                lastForMS = 426;
-                break;
-              case 'gottenThread':
-                gif = 'https://scratch-for-discord.com/spooky/gottenThread.gif';
-                lastForMS = 490;
-                break;
-            }
-            const image = document.createElement('img');
-            image.src = gif;
-            image.style.position = 'absolute';
-            image.style.left = '0px';
-            image.style.top = '0px';
-            image.style.width = '100%';
-            image.style.height = '100%';
-            image.style.zIndex = 100000000;
-            parentDiv.append(image);
-            fanSound.pause();
-            generatorRunningSound.pause();
-            const jss = new Audio('https://scratch-for-discord.com/spooky/glitchare.mp3');
-            jss.play();
+          if (blocks.emptyObject.inVent) blocks.emptyObject.element.style.display = 'inherit';
+        },
+        actionsInterval: setInterval(() => {
+          if (blocks.emptyObject.acting) return;
+          if (Math.round(Math.random() * (439 / blocks.emptyObject.anger)) == 0) {
+            blocks.emptyObject.acting = true;
+            blocks.emptyObject.inVent = true;
+            blocks.emptyObject.waitingForVentOpen = true;
+            blocks.emptyObject.displayMyself();
             setTimeout(() => {
-              jss.pause();
-              STATICIMAGE.style.width = '100%';
-              STATICIMAGE.style.height = '100%';
-              const staticSound = new Audio('https://scratch-for-discord.com/spooky/static.wav');
-              staticSound.loop = true;
-              staticSound.play();
+              if (!office.doors.left.closed) return blocks.emptyObject.jumpscare();
+              blocks.emptyObject.waitingForVentOpen = false;
+              blocks.emptyObject.inVent = false;
+              blocks.emptyObject.displayMyself();
               setTimeout(() => {
-                const scoring = document.createElement('p');
-                scoring.style.backgroundColor = 'black';
-                scoring.style.color = 'white';
-                scoring.style.position = 'absolute';
-                scoring.style.left = '30px';
-                scoring.style.top = '30px';
-                scoring.style.fontSize = '400%';
-                scoring.style.fontFamily = 'monospace';
-                scoring.style.textAlign = 'center';
-                scoring.style.marginTop = '30%';
-                scoring.style.zIndex = 100000012;
-                scoring.innerHTML = 'FINAL SCORE:';
-                parentDiv.append(scoring);
-                const scoreReadingSound = new Audio('https://scratch-for-discord.com/spooky/scoreReading.mp3');
-                scoreReadingSound.play();
-                setTimeout(() => {
-                  // i LOVE call backs!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-                  scoring.innerHTML += ' ' + String(GAMESCORE).replace(/</gim, '&lt;');
-                  const congratulationsSound = new Audio('https://scratch-for-discord.com/spooky/congratulations.mp3');
-                  congratulationsSound.play();
-                  setTimeout(() => {
-                    // bruh
-                    scoring.innerHTML += '<br><button style="background-color:transparent;outline-width:0px;border-width:0px;font-size:50%;color:white;text-align:left" onclick="window.location.reload()">Refresh</button>';
-                    // yes i used inline styling AND non-user defined functions cry about it
-                  }, 1000);
-                }, 1000);
-              }, 1000);
-            }, lastForMS);
+                blocks.emptyObject.acting = false;
+              }, 2380);
+            }, 2700);
+          }
+        }, 50)
+      };
+      blocks.emptyObject.element = document.createElement('img');
+      blocks.emptyObject.element.style.position = 'absolute';
+      blocks.emptyObject.element.style.left = '6%';
+      blocks.emptyObject.element.style.top = '70%';
+      blocks.emptyObject.element.style.width = '15%';
+      blocks.emptyObject.element.style.height = '12%';
+      blocks.emptyObject.element.style.display = 'none';
+      blocks.emptyObject.element.src = 'https://scratch-for-discord.com/spooky/emptyObject_inVent.png';
+      parentDiv.append(blocks.emptyObject.element);
+      blocks.gottenThread = {
+        acting: false,
+        inVent: false,
+        anger: 1,
+        waitingForVentOpen: false,
+        jumpscare: () => playJumpscare('gottenThread'),
+        displayMyself: () => {
+          blocks.gottenThread.element.style.display = 'none';
+          if (blocks.gottenThread.inVent) blocks.gottenThread.element.style.display = 'inherit';
+        },
+        actionsInterval: setInterval(() => {
+          if (blocks.gottenThread.acting) return;
+          if (Math.round(Math.random() * (560 / blocks.gottenThread.anger)) == 0) {
+            blocks.gottenThread.acting = true;
+            blocks.gottenThread.inVent = true;
+            blocks.gottenThread.waitingForVentOpen = true;
+            blocks.gottenThread.displayMyself();
+            setTimeout(() => {
+              if (!office.doors.right.closed) return blocks.gottenThread.jumpscare();
+              blocks.gottenThread.waitingForVentOpen = false;
+              blocks.gottenThread.inVent = false;
+              blocks.gottenThread.displayMyself();
+              setTimeout(() => {
+                blocks.gottenThread.acting = false;
+              }, 1450);
+            }, 4000);
+          }
+        }, 50)
+      };
+      blocks.gottenThread.element = document.createElement('img');
+      blocks.gottenThread.element.style.position = 'absolute';
+      blocks.gottenThread.element.style.left = '77%';
+      blocks.gottenThread.element.style.top = '71%';
+      blocks.gottenThread.element.style.width = '16%';
+      blocks.gottenThread.element.style.height = '12%';
+      blocks.gottenThread.element.style.display = 'none';
+      blocks.gottenThread.element.src = 'https://scratch-for-discord.com/spooky/gottenThread_inVent.png';
+      parentDiv.append(blocks.gottenThread.element);
+      // lmao what are you talking about all of my code is perfectly readable
+      // i have no idea what you mean by countless objects inside of other objects
+      // literally the same thing over and over again
+      // and 90% of the code just being me creating html elements
+      // this is totally just the best way to do things bro
+      office.doors = {};
+      office.doors.left = document.createElement('img');
+      office.doors.left.closed = false;
+      office.doors.left.src = 'https://scratch-for-discord.com/spooky/office_door_left.png';
+      office.doors.left.style.display = 'none';
+      office.doors.left.style.position = 'absolute';
+      office.doors.left.style.left = '0px';
+      office.doors.left.style.top = '0px';
+      office.doors.left.style.width = '100%';
+      office.doors.left.style.height = '100%';
+      office.doors.right = document.createElement('img');
+      office.doors.right.closed = false;
+      office.doors.right.src = 'https://scratch-for-discord.com/spooky/office_door_right.png';
+      office.doors.right.style.display = 'none';
+      office.doors.right.style.position = 'absolute';
+      office.doors.right.style.left = '0px';
+      office.doors.right.style.top = '0px';
+      office.doors.right.style.width = '100%';
+      office.doors.right.style.height = '100%';
+      parentDiv.append(office.doors.left);
+      parentDiv.append(office.doors.right);
+      const officeShine = document.createElement('img');
+      officeShine.style.position = 'absolute';
+      officeShine.style.left = '0px';
+      officeShine.style.top = '0px';
+      officeShine.style.width = '100%';
+      officeShine.style.height = '100%';
+      officeShine.style.opacity = 0.3607;
+      officeShine.src = 'https://scratch-for-discord.com/spooky/office_shine.png';
+      parentDiv.append(officeShine);
+      const officeDarkener = document.createElement('div');
+      officeDarkener.style.backgroundColor = 'black';
+      officeDarkener.style.position = 'absolute';
+      officeDarkener.style.left = '0px';
+      officeDarkener.style.top = '0px';
+      officeDarkener.style.width = '100%';
+      officeDarkener.style.height = '100%';
+      officeDarkener.style.opacity = 0.6431;
+      parentDiv.append(officeDarkener);
+      office.doors.left.clickableButton = document.createElement('button');
+      office.doors.left.clickableButton.style.opacity = 0;
+      office.doors.left.clickableButton.style.position = 'absolute';
+      office.doors.left.clickableButton.style.left = '6%';
+      office.doors.left.clickableButton.style.top = '62%';
+      office.doors.left.clickableButton.style.width = '9%';
+      office.doors.left.clickableButton.style.height = '27%';
+      office.doors.right.clickableButton = document.createElement('button');
+      office.doors.right.clickableButton.style.opacity = 0;
+      office.doors.right.clickableButton.style.position = 'absolute';
+      office.doors.right.clickableButton.style.left = '85%';
+      office.doors.right.clickableButton.style.top = '64%';
+      office.doors.right.clickableButton.style.width = '9%';
+      office.doors.right.clickableButton.style.height = '27%';
+      office.doors.updateDoor = (bitSide, closed) => {
+        if (bitSide == 0) {
+          if (office.doors.left.closed != closed) {
+            const closeSound = new Audio('https://scratch-for-discord.com/spooky/vent_door_update.mp3');
+            closeSound.play();
+          }
+        } else {
+          if (office.doors.right.closed != closed) {
+            const closeSound = new Audio('https://scratch-for-discord.com/spooky/vent_door_update.mp3');
+            closeSound.play();
           }
         }
-        return;
+        if (bitSide == 0) {
+          office.doors.left.closed = closed;
+          office.doors.left.style.display = closed ? 'inherit' : 'none';
+          blocks.emptyObject.element.style.display = 'none';
+          if (blocks.emptyObject.inVent && !closed) blocks.emptyObject.element.style.display = 'inherit';
+          if (!closed && blocks.emptyObject.waitingForVentOpen) blocks.emptyObject.jumpscare();
+        } else {
+          office.doors.right.closed = closed;
+          office.doors.right.style.display = closed ? 'inherit' : 'none';
+          blocks.gottenThread.element.style.display = 'none';
+          if (blocks.gottenThread.inVent && !closed) blocks.gottenThread.element.style.display = 'inherit';
+          if (!closed && blocks.gottenThread.waitingForVentOpen) blocks.gottenThread.jumpscare();
+        }
+      };
+      office.doors.left.clickableButton.onclick = () => {
+        if (powerLevel <= 0 || generatorEnabled) {
+          const audio = new Audio('https://scratch-for-discord.com/spooky/button_jam.wav');
+          return audio.play();
+        }
+        office.doors.updateDoor(0, !office.doors.left.closed);
+      };
+      office.doors.right.clickableButton.onclick = () => {
+        if (powerLevel <= 0 || generatorEnabled) {
+          const audio = new Audio('https://scratch-for-discord.com/spooky/button_jam.wav');
+          return audio.play();
+        }
+        office.doors.updateDoor(1, !office.doors.right.closed);
+      };
+      parentDiv.append(office.doors.left.clickableButton);
+      parentDiv.append(office.doors.right.clickableButton);
+      const fanSound = new Audio('https://scratch-for-discord.com/spooky/fan.mp3');
+      fanSound.loop = true;
+      fanSound.play();
+      const funnyButton = document.createElement('button');
+      funnyButton.style.position = 'absolute';
+      funnyButton.style.left = '28%';
+      funnyButton.style.top = '22%';
+      funnyButton.style.width = '5%';
+      funnyButton.style.height = '4%';
+      funnyButton.style.opacity = 0;
+      parentDiv.append(funnyButton);
+      funnyButton.onclick = () => {
+        const funny = new Audio('https://scratch-for-discord.com/spooky/fard.mp3');
+        funny.play();
+      };
+      const powerMeter = document.createElement('div');
+      powerMeter.style.position = 'absolute';
+      powerMeter.style.left = '3%';
+      powerMeter.style.bottom = '3%';
+      powerMeter.style.width = '30%';
+      powerMeter.style.height = '8%';
+      powerMeter.style.backgroundColor = 'black';
+      parentDiv.append(powerMeter);
+      powerMeter.filling = document.createElement('img');
+      powerMeter.filling.style.position = 'absolute';
+      powerMeter.filling.style.left = '1%';
+      powerMeter.filling.style.top = '7%';
+      powerMeter.filling.style.width = '98%';
+      powerMeter.filling.style.height = '86%';
+      powerMeter.filling.style.zIndex = 500;
+      powerMeter.filling.src = 'https://scratch-for-discord.com/spooky/powerMeter_filled.png';
+      powerMeter.append(powerMeter.filling);
+      powerMeter.text = document.createElement('img');
+      powerMeter.text.style.position = 'absolute';
+      powerMeter.text.style.left = '2%';
+      powerMeter.text.style.top = '24%';
+      powerMeter.text.style.height = 'calc(100% - (' + powerMeter.text.style.top + ' * 2))';
+      powerMeter.text.style.zIndex = 600;
+      powerMeter.text.src = 'https://scratch-for-discord.com/spooky/power.png';
+      powerMeter.append(powerMeter.text);
+      const generatorButton = document.createElement('button');
+      generatorButton.style.position = 'absolute';
+      generatorButton.style.left = '47.28%';
+      generatorButton.style.top = '67%';
+      generatorButton.style.width = '4.4%';
+      generatorButton.style.height = '2%';
+      generatorButton.style.opacity = 0;
+      parentDiv.append(generatorButton);
+      const generatorRunningSound = new Audio('https://scratch-for-discord.com/spooky/generatorPowering.mp3');
+      generatorRunningSound.loop = true;
+      generatorButton.onclick = () => {
+        office.doors.updateDoor(0, false);
+        office.doors.updateDoor(1, false);
+        if (powerLevel <= 0) {
+          const audio = new Audio('https://scratch-for-discord.com/spooky/button_jam.wav');
+          return audio.play();
+        }
+        generatorEnabled = !generatorEnabled;
+        if (generatorEnabled) generatorRunningSound.play();
+        else generatorRunningSound.pause();
+        const click = new Audio('https://scratch-for-discord.com/spooky/click.mp3');
+        click.play();
+      };
+      powerMeter.filling.render = () => {
+        powerMeter.filling.style.width = (powerLevel / 100) * 98 + '%';
+      };
+      const powerDecreaseInterval = setInterval(() => {
+        GAMESCORE++;
+        blocks.emptyObject.anger += 0.021;
+        blocks.gottenThread.anger += 0.013;
+        powerLevel -= 1;
+        if (office.doors.left.closed) powerLevel -= 1;
+        GAMESCORE++;
+        if (office.doors.right.closed) powerLevel -= 1;
+        GAMESCORE++;
+        if (powerLevel < 0) powerLevel = 0;
+        powerMeter.filling.render();
+        if (powerLevel > 0) return;
+        fanSound.pause();
+        clearInterval(blocks.emptyObject.actionsInterval);
+        clearInterval(blocks.gottenThread.actionsInterval);
+        const powerDownsound = new Audio('https://scratch-for-discord.com/spooky/powerout.mp3');
+        powerDownsound.play();
+        officeDarkener.style.opacity = 0.9672;
+        officeDarkener.style.zIndex = 1000000;
+        office.doors.updateDoor(0, false);
+        office.doors.updateDoor(1, false);
+        clearInterval(powerDecreaseInterval);
+        setTimeout(
+          () => {
+            powerDownsound.pause();
+            playJumpscare('history');
+          },
+          Math.round(Math.random() * 10000)
+        );
+      }, 4000);
+      setInterval(() => {
+        if (!generatorEnabled) return;
+        powerLevel += 1;
+        if (powerLevel > 100) powerLevel = 100;
+        powerMeter.filling.render();
+        GAMESCORE++;
+        blocks.emptyObject.anger += 0.1;
+        blocks.gottenThread.anger += 0.023;
+      }, 500);
+      let alreadyLosing = false;
+      function playJumpscare(character) {
+        if (alreadyLosing) return;
+        alreadyLosing = true;
+        clearInterval(blocks.emptyObject.actionsInterval);
+        clearInterval(blocks.gottenThread.actionsInterval);
+        GAMESCORE += 20;
+        const STATICIMAGE = document.createElement('img');
+        STATICIMAGE.style.width = '1px';
+        STATICIMAGE.style.height = '1px';
+        STATICIMAGE.style.position = 'absolute';
+        STATICIMAGE.style.left = '0px';
+        STATICIMAGE.style.top = '0px';
+        STATICIMAGE.style.zIndex = 100000002;
+        STATICIMAGE.src = 'https://scratch-for-discord.com/spooky/static.gif';
+        parentDiv.append(STATICIMAGE);
+        let gif = '';
+        let lastForMS = 0;
+        switch (character) {
+          case 'history':
+            gif = 'https://scratch-for-discord.com/spooky/history.gif';
+            lastForMS = 547;
+            break;
+          case 'emptyObject':
+            gif = 'https://scratch-for-discord.com/spooky/emptyObject.gif';
+            lastForMS = 426;
+            break;
+          case 'gottenThread':
+            gif = 'https://scratch-for-discord.com/spooky/gottenThread.gif';
+            lastForMS = 490;
+            break;
+        }
+        const image = document.createElement('img');
+        image.src = gif;
+        image.style.position = 'absolute';
+        image.style.left = '0px';
+        image.style.top = '0px';
+        image.style.width = '100%';
+        image.style.height = '100%';
+        image.style.zIndex = 100000000;
+        parentDiv.append(image);
+        fanSound.pause();
+        generatorRunningSound.pause();
+        const jss = new Audio('https://scratch-for-discord.com/spooky/glitchare.mp3');
+        jss.play();
+        setTimeout(() => {
+          jss.pause();
+          STATICIMAGE.style.width = '100%';
+          STATICIMAGE.style.height = '100%';
+          const staticSound = new Audio('https://scratch-for-discord.com/spooky/static.wav');
+          staticSound.loop = true;
+          staticSound.play();
+          setTimeout(() => {
+            const scoring = document.createElement('p');
+            scoring.style.backgroundColor = 'black';
+            scoring.style.color = 'white';
+            scoring.style.position = 'absolute';
+            scoring.style.left = '30px';
+            scoring.style.top = '30px';
+            scoring.style.fontSize = '400%';
+            scoring.style.fontFamily = 'monospace';
+            scoring.style.textAlign = 'center';
+            scoring.style.marginTop = '30%';
+            scoring.style.zIndex = 100000012;
+            scoring.innerHTML = 'FINAL SCORE:';
+            parentDiv.append(scoring);
+            const scoreReadingSound = new Audio('https://scratch-for-discord.com/spooky/scoreReading.mp3');
+            scoreReadingSound.play();
+            setTimeout(() => {
+              // i LOVE call backs!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+              scoring.innerHTML += ' ' + String(GAMESCORE).replace(/</gim, '&lt;');
+              const congratulationsSound = new Audio('https://scratch-for-discord.com/spooky/congratulations.mp3');
+              congratulationsSound.play();
+              setTimeout(() => {
+                // bruh
+                scoring.innerHTML += '<br><button style="background-color:transparent;outline-width:0px;border-width:0px;font-size:50%;color:white;text-align:left" onclick="window.location.reload()">Refresh</button>';
+                // yes i used inline styling AND non-user defined functions cry about it
+              }, 1000);
+            }, 1000);
+          }, 1000);
+        }, lastForMS);
       }
-      Swal.fire({
-        theme: document.querySelector('[data-bs-theme="light"]') ? 'light' : 'dark',
-        title: 'Utilities',
-        html: `<h6>Manage S4D content here.</h6>
+    }
+    return;
+  }
+  Swal.fire({
+    theme: document.querySelector('[data-bs-theme="light"]') ? 'light' : 'dark',
+    title: 'Utilities',
+    html: `<h6>Manage S4D content here.</h6>
 <button id="btn-settings" class="swal2-confirm swal2-styled">Settings</button>
 <button id="btn-optimizations" class="swal2-confirm swal2-styled">Optimizations</button>
 <button id="btn-prebuilds" class="swal2-confirm swal2-styled">Prebuilds</button>
 <button id="btn-cancel" class="swal2-cancel swal2-styled">Exit</button>
 ${window.aprilFoolsTheme ? '<button id="btn-aprilend" class="swal2-deny swal2-styled">End Aprill Fools</button>' : ''}`,
-        showConfirmButton: false,
-        showCancelButton: false,
-        didOpen: () => {
-          document.getElementById('btn-cancel').onclick = Swal.close;
-          if (document.getElementById('btn-aprilend'))
-            document.getElementById('btn-aprilend').onclick = () => {
-              clearInterval(window.aprilFoolsTheme);
-              window.aprilFoolsTheme = null;
-              document.querySelector('.blocklyMainBackground').style.fill = window.aprilFoolsThemeOBG;
-              const images4d = document.getElementById('navigationBarS4DImage');
-              images4d.setAttribute('width', '35');
-              images4d.setAttribute('height', '35');
-              Swal.close();
-            };
-          Array.from(document.querySelectorAll('.swal2-container button.swal2-confirm')).forEach((btn) => {
-            btn.onclick = async () => {
-              switch (btn.id.replace('btn-', '')) {
-                case 'prebuilds':
-                  let prebuilds = (await localforage.getItem('prebuilds')) ?? [];
-                  Swal.fire({
-                    theme: document.querySelector('[data-bs-theme="light"]') ? 'light' : 'dark',
-                    title: 'Prebuilds',
-                    html: `<p>Prebuilds can be used to save your projects in browser to load them later.</p>
+    showConfirmButton: false,
+    showCancelButton: false,
+    didOpen: () => {
+      document.getElementById('btn-cancel').onclick = Swal.close;
+      if (document.getElementById('btn-aprilend'))
+        document.getElementById('btn-aprilend').onclick = () => {
+          clearInterval(window.aprilFoolsTheme);
+          window.aprilFoolsTheme = null;
+          document.querySelector('.blocklyMainBackground').style.fill = window.aprilFoolsThemeOBG;
+          const images4d = document.getElementById('navigationBarS4DImage');
+          images4d.setAttribute('width', '35');
+          images4d.setAttribute('height', '35');
+          Swal.close();
+        };
+      Array.from(document.querySelectorAll('.swal2-container button.swal2-confirm')).forEach((btn) => {
+        btn.onclick = async () => {
+          switch (btn.id.replace('btn-', '')) {
+            case 'prebuilds':
+              let prebuilds = (await localforage.getItem('prebuilds')) ?? [];
+              Swal.fire({
+                theme: document.querySelector('[data-bs-theme="light"]') ? 'light' : 'dark',
+                title: 'Prebuilds',
+                html: `<p>Prebuilds can be used to save your projects in browser to load them later.</p>
 ${
   prebuilds
     .map(
@@ -785,123 +750,21 @@ ${
     )
     .join('<hr class="m-1">') || '<span>No prebuilds, create one!</span>'
 }`,
-                    showCancelButton: true,
-                    showConfirmButton: true,
-                    cancelButtonText: 'Cancel',
-                    confirmButtonText: 'Save Prebuild',
-                    didOpen: () => {
-                      Array.from(document.querySelectorAll('.swal2-html-container button.swal2-styled')).forEach((btn) => {
-                        btn.onclick = async () => {
-                          let id = btn.getAttribute('data-id');
-                          let action = btn.getAttribute('data-act');
-                          if (action === 'del') {
-                            function arrayRemove(arr, value) {
-                              return arr.filter((ele) => ele != value);
-                            }
-                            await localforage.removeItem(id);
-                            await localforage.setItem('prebuilds', prebuilds.length < 1 ? null : arrayRemove(prebuilds, id));
-                            const Toast = Swal.mixin({
-                              toast: true,
-                              position: 'top-end',
-                              showConfirmButton: false,
-                              timer: 3000,
-                              timerProgressBar: true,
-                              didOpen: (toast) => {
-                                toast.addEventListener('mouseenter', Swal.stopTimer);
-                                toast.addEventListener('mouseleave', Swal.resumeTimer);
-                              }
-                            });
-                            Toast.fire({
-                              theme: 'auto',
-                              icon: 'success',
-                              title: this.$t('prebuild.deletee.success')
-                            });
-                          } else if (action === 'down') {
-                            const token = await localforage.getItem(id);
-                            const zip = new JSZip();
-                            zip.file('blocks.xml', token);
-                            zip.generateAsync({ type: 'blob' }).then((blob) => {
-                              const a = document.createElement('a');
-                              a.style.display = 'none';
-                              document.body.appendChild(a);
-                              const url = window.URL.createObjectURL(blob);
-                              a.href = url;
-                              a.download = `${id.replace('prebuild-', '')}.s4d`;
-                              a.click();
-                              window.URL.revokeObjectURL(url);
-                              document.body.removeChild(a);
-                            });
-                            const Toast = Swal.mixin({
-                              toast: true,
-                              position: 'top-end',
-                              showConfirmButton: false,
-                              timer: 3000,
-                              timerProgressBar: true,
-                              didOpen: (toast) => {
-                                toast.addEventListener('mouseenter', Swal.stopTimer);
-                                toast.addEventListener('mouseleave', Swal.resumeTimer);
-                              }
-                            });
-                            Toast.fire({
-                              theme: 'auto',
-                              icon: 'success',
-                              title: this.$t('prebuild.download.successs')
-                            });
-                          } else if (action === 'load') {
-                            const token = await localforage.getItem(id);
-                            Blockly.Xml.domToWorkspace(upgradeXml(Blockly.utils.xml.textToDom(token)), window.blocklyWorkspaceGlobalRef);
-                            const Toast = Swal.mixin({
-                              toast: true,
-                              position: 'top-end',
-                              showConfirmButton: false,
-                              timer: 3000,
-                              timerProgressBar: true,
-                              didOpen: (toast) => {
-                                toast.addEventListener('mouseenter', Swal.stopTimer);
-                                toast.addEventListener('mouseleave', Swal.resumeTimer);
-                              }
-                            });
-                            Toast.fire({
-                              theme: 'auto',
-                              icon: 'success',
-                              title: this.$t('prebuild.successs')
-                            });
-                          }
-                        };
-                      });
-                    }
-                  }).then((evt) => {
-                    if (evt.isDismissed) return;
-                    Swal.fire({
-                      theme: document.querySelector('[data-bs-theme="light"]') ? 'light' : 'dark',
-                      title: this.$t('prebuild.text2'),
-                      input: 'text',
-                      inputAttributes: {
-                        autocapitalize: 'off'
-                      },
-                      showCancelButton: true,
-                      confirmButtonText: this.$t('prebuild.save2'),
-                      showLoaderOnConfirm: true,
-                      preConfirm: async (file) => {
-                        let maybe = await localforage.getItem('prebuild-' + file);
-                        if (maybe === null) {
-                          return file;
-                        } else {
-                          Swal.showValidationMessage(this.$t('prebuild.error'));
+                showCancelButton: true,
+                showConfirmButton: true,
+                cancelButtonText: 'Cancel',
+                confirmButtonText: 'Save Prebuild',
+                didOpen: () => {
+                  Array.from(document.querySelectorAll('.swal2-html-container button.swal2-styled')).forEach((btn) => {
+                    btn.onclick = async () => {
+                      let id = btn.getAttribute('data-id');
+                      let action = btn.getAttribute('data-act');
+                      if (action === 'del') {
+                        function arrayRemove(arr, value) {
+                          return arr.filter((ele) => ele != value);
                         }
-                      }
-                    }).then(async (result2) => {
-                      if (result2.isConfirmed) {
-                        let name = result2.value;
-                        const xmlContent = Blockly.Xml.domToPrettyText(Blockly.Xml.workspaceToDom(this.$store.state.workspace));
-                        await localforage.setItem(`prebuild-${name}`, xmlContent);
-                        let tokens = await localforage.getItem('prebuilds');
-                        if (tokens === null) {
-                          await localforage.setItem('prebuilds', [`prebuild-${name}`]);
-                        } else {
-                          tokens.push(`prebuild-${name}`);
-                          await localforage.setItem('prebuilds', tokens);
-                        }
+                        await localforage.removeItem(id);
+                        await localforage.setItem('prebuilds', prebuilds.length < 1 ? null : arrayRemove(prebuilds, id));
                         const Toast = Swal.mixin({
                           toast: true,
                           position: 'top-end',
@@ -913,62 +776,164 @@ ${
                             toast.addEventListener('mouseleave', Swal.resumeTimer);
                           }
                         });
-                        let a = this.$t('prebuild.success');
                         Toast.fire({
                           theme: 'auto',
                           icon: 'success',
-                          title: `${a}${name}`
+                          title: instance.proxy.$t('prebuild.deletee.success')
+                        });
+                      } else if (action === 'down') {
+                        const token = await localforage.getItem(id);
+                        const zip = new JSZip();
+                        zip.file('blocks.xml', token);
+                        zip.generateAsync({ type: 'blob' }).then((blob) => {
+                          const a = document.createElement('a');
+                          a.style.display = 'none';
+                          document.body.appendChild(a);
+                          const url = window.URL.createObjectURL(blob);
+                          a.href = url;
+                          a.download = `${id.replace('prebuild-', '')}.s4d`;
+                          a.click();
+                          window.URL.revokeObjectURL(url);
+                          document.body.removeChild(a);
+                        });
+                        const Toast = Swal.mixin({
+                          toast: true,
+                          position: 'top-end',
+                          showConfirmButton: false,
+                          timer: 3000,
+                          timerProgressBar: true,
+                          didOpen: (toast) => {
+                            toast.addEventListener('mouseenter', Swal.stopTimer);
+                            toast.addEventListener('mouseleave', Swal.resumeTimer);
+                          }
+                        });
+                        Toast.fire({
+                          theme: 'auto',
+                          icon: 'success',
+                          title: instance.proxy.$t('prebuild.download.successs')
+                        });
+                      } else if (action === 'load') {
+                        const token = await localforage.getItem(id);
+                        Blockly.Xml.domToWorkspace(upgradeXml(Blockly.utils.xml.textToDom(token)), window.blocklyWorkspaceGlobalRef);
+                        const Toast = Swal.mixin({
+                          toast: true,
+                          position: 'top-end',
+                          showConfirmButton: false,
+                          timer: 3000,
+                          timerProgressBar: true,
+                          didOpen: (toast) => {
+                            toast.addEventListener('mouseenter', Swal.stopTimer);
+                            toast.addEventListener('mouseleave', Swal.resumeTimer);
+                          }
+                        });
+                        Toast.fire({
+                          theme: 'auto',
+                          icon: 'success',
+                          title: instance.proxy.$t('prebuild.successs')
                         });
                       }
-                    });
+                    };
                   });
-                  break;
-                case 'optimizations':
-                  Swal.fire({
-                    theme: document.querySelector('[data-bs-theme="light"]') ? 'light' : 'dark',
-                    title: 'Site Optimizations',
-                    html: `<span>These optimizations are minor, but can help for big projects.</span><br>
+                }
+              }).then((evt) => {
+                if (evt.isDismissed) return;
+                Swal.fire({
+                  theme: document.querySelector('[data-bs-theme="light"]') ? 'light' : 'dark',
+                  title: instance.proxy.$t('prebuild.text2'),
+                  input: 'text',
+                  inputAttributes: {
+                    autocapitalize: 'off'
+                  },
+                  showCancelButton: true,
+                  confirmButtonText: instance.proxy.$t('prebuild.save2'),
+                  showLoaderOnConfirm: true,
+                  preConfirm: async (file) => {
+                    let maybe = await localforage.getItem('prebuild-' + file);
+                    if (maybe === null) {
+                      return file;
+                    } else {
+                      Swal.showValidationMessage(instance.proxy.$t('prebuild.error'));
+                    }
+                  }
+                }).then(async (result2) => {
+                  if (result2.isConfirmed) {
+                    let name = result2.value;
+                    const xmlContent = Blockly.Xml.domToPrettyText(Blockly.Xml.workspaceToDom(instance.proxy.$store.state.workspace));
+                    await localforage.setItem(`prebuild-${name}`, xmlContent);
+                    let tokens = await localforage.getItem('prebuilds');
+                    if (tokens === null) {
+                      await localforage.setItem('prebuilds', [`prebuild-${name}`]);
+                    } else {
+                      tokens.push(`prebuild-${name}`);
+                      await localforage.setItem('prebuilds', tokens);
+                    }
+                    const Toast = Swal.mixin({
+                      toast: true,
+                      position: 'top-end',
+                      showConfirmButton: false,
+                      timer: 3000,
+                      timerProgressBar: true,
+                      didOpen: (toast) => {
+                        toast.addEventListener('mouseenter', Swal.stopTimer);
+                        toast.addEventListener('mouseleave', Swal.resumeTimer);
+                      }
+                    });
+                    let a = instance.proxy.$t('prebuild.success');
+                    Toast.fire({
+                      theme: 'auto',
+                      icon: 'success',
+                      title: `${a}${name}`
+                    });
+                  }
+                });
+              });
+              break;
+            case 'optimizations':
+              Swal.fire({
+                theme: document.querySelector('[data-bs-theme="light"]') ? 'light' : 'dark',
+                title: 'Site Optimizations',
+                html: `<span>These optimizations are minor, but can help for big projects.</span><br>
 <span>Warnings - Disables block counter, block warnings, and toast warnings</span><br>
 <b>These require a refresh to fully work.</b>`,
-                    showCancelButton: true,
-                    cancelButtonText: 'Cancel',
-                    confirmButtonText: 'Toggle Warnings'
-                  }).then(async (result) => {
-                    if (result.isConfirmed) {
-                      localforage.getItem('hide-warnings').then((item) => {
-                        localforage.setItem('hide-warnings', String(item) !== 'true');
-                      });
-                    }
+                showCancelButton: true,
+                cancelButtonText: 'Cancel',
+                confirmButtonText: 'Toggle Warnings'
+              }).then(async (result) => {
+                if (result.isConfirmed) {
+                  localforage.getItem('hide-warnings').then((item) => {
+                    localforage.setItem('hide-warnings', String(item) !== 'true');
                   });
-                  break;
-                case 'settings':
-                  Swal.fire({
-                    theme: document.querySelector('[data-bs-theme="light"]') ? 'light' : 'dark',
-                    title: 'Site Settings',
-                    text: 'Toggle shortcuts and change the theme!',
-                    icon: 'info',
-                    showCancelButton: true,
-                    showDenyButton: true,
-                    cancelButtonText: 'Cancel',
-                    denyButtonText: 'Toggle shortcuts',
-                    confirmButtonText: 'Set theme'
-                  }).then(async (result) => {
-                    if (result.isDismissed) return;
-                    if (result.isDenied) {
+                }
+              });
+              break;
+            case 'settings':
+              Swal.fire({
+                theme: document.querySelector('[data-bs-theme="light"]') ? 'light' : 'dark',
+                title: 'Site Settings',
+                text: 'Toggle shortcuts and change the theme!',
+                icon: 'info',
+                showCancelButton: true,
+                showDenyButton: true,
+                cancelButtonText: 'Cancel',
+                denyButtonText: 'Toggle shortcuts',
+                confirmButtonText: 'Set theme'
+              }).then(async (result) => {
+                if (result.isDismissed) return;
+                if (result.isDenied) {
+                  localforage.getItem('utilitiesShortcuts').then((item) => {
+                    localforage.setItem('utilitiesShortcuts', item == null ? false : null).then(() => {
                       localforage.getItem('utilitiesShortcuts').then((item) => {
-                        localforage.setItem('utilitiesShortcuts', item == null ? false : null).then(() => {
-                          localforage.getItem('utilitiesShortcuts').then((item) => {
-                            Swal.fire({
-                              theme: document.querySelector('[data-bs-theme="light"]') ? 'light' : 'dark',
-                              title: 'Updated shortcuts!',
-                              text: `Shortcuts have been toggled ${item == null ? 'on' : 'off'}. Please refresh the page.`,
-                              icon: 'success'
-                            });
-                          });
+                        Swal.fire({
+                          theme: document.querySelector('[data-bs-theme="light"]') ? 'light' : 'dark',
+                          title: 'Updated shortcuts!',
+                          text: `Shortcuts have been toggled ${item == null ? 'on' : 'off'}. Please refresh the page.`,
+                          icon: 'success'
                         });
                       });
-                    } else if (result.isConfirmed) {
-                      const previews = `<style>
+                    });
+                  });
+                } else if (result.isConfirmed) {
+                  const previews = `<style>
 .row123 {
   display: flex;
 }
@@ -1021,305 +986,306 @@ ${
   </span>
   <b>Switching themes may require a refresh to work properly.</b>
 </center>`;
-                      const { value: result } = await Swal.fire({
-                        theme: document.querySelector('[data-bs-theme="light"]') ? 'light' : 'dark',
-                        title: 'Themes',
-                        html: previews,
-                        input: 'select',
-                        inputOptions: {
-                          neo: 'Neo',
-                          toon: 'Toon',
-                          invert: 'Invert',
-                          textless: 'Textless',
-                          gray: 'Grayscale',
-                          glow: 'Glowy',
-                          'scratch-top': 'Scratch Block Top',
-                          'full-colors': 'Full Colors',
-                          'text-only': 'Text only',
-                          none: 'Default'
-                        },
-                        inputPlaceholder: 'Select a theme',
-                        showCancelButton: true
-                      });
-                      switch (String(result)) {
-                        case 'glow':
-                          Swal.fire({
-                            theme: document.querySelector('[data-bs-theme="light"]') ? 'light' : 'dark',
-                            title: 'Performance Warning!',
-                            text: 'This theme can be very laggy and make the site slow on low-end devices. Are you sure you want to enable it?',
-                            icon: 'warning',
-                            showCancelButton: true,
-                            cancelButtonText: 'Cancel',
-                            confirmButtonText: 'Use this theme'
-                          }).then(async (result) => {
-                            if (!result.isConfirmed) return;
-                            localforage.setItem('utilitiesTheme', 'glow');
-                          });
-                          break;
-                        case 'scratch-top':
-                        case 'text-only':
-                          Swal.fire({
-                            theme: document.querySelector('[data-bs-theme="light"]') ? 'light' : 'dark',
-                            title: 'Warning!',
-                            text: 'This theme is experimental and may cause problems when trying to create your bot. Are you sure you want to enable it?',
-                            icon: 'warning',
-                            showCancelButton: true,
-                            cancelButtonText: 'Cancel',
-                            confirmButtonText: 'Use this theme'
-                          }).then(async (result) => {
-                            if (!result.isConfirmed) return;
-                            localforage.setItem('utilitiesTheme', String(result));
-                          });
-                          break;
-                        case 'none':
-                          localforage.removeItem('utilitiesTheme');
-                          break;
-                        default:
-                          localforage.setItem('utilitiesTheme', String(result));
-                          break;
-                      }
-                    }
+                  const { value: result } = await Swal.fire({
+                    theme: document.querySelector('[data-bs-theme="light"]') ? 'light' : 'dark',
+                    title: 'Themes',
+                    html: previews,
+                    input: 'select',
+                    inputOptions: {
+                      neo: 'Neo',
+                      toon: 'Toon',
+                      invert: 'Invert',
+                      textless: 'Textless',
+                      gray: 'Grayscale',
+                      glow: 'Glowy',
+                      'scratch-top': 'Scratch Block Top',
+                      'full-colors': 'Full Colors',
+                      'text-only': 'Text only',
+                      none: 'Default'
+                    },
+                    inputPlaceholder: 'Select a theme',
+                    showCancelButton: true
                   });
-                  break;
-              }
-            };
-          });
-        }
+                  switch (String(result)) {
+                    case 'glow':
+                      Swal.fire({
+                        theme: document.querySelector('[data-bs-theme="light"]') ? 'light' : 'dark',
+                        title: 'Performance Warning!',
+                        text: 'This theme can be very laggy and make the site slow on low-end devices. Are you sure you want to enable it?',
+                        icon: 'warning',
+                        showCancelButton: true,
+                        cancelButtonText: 'Cancel',
+                        confirmButtonText: 'Use this theme'
+                      }).then(async (result) => {
+                        if (!result.isConfirmed) return;
+                        localforage.setItem('utilitiesTheme', 'glow');
+                      });
+                      break;
+                    case 'scratch-top':
+                    case 'text-only':
+                      Swal.fire({
+                        theme: document.querySelector('[data-bs-theme="light"]') ? 'light' : 'dark',
+                        title: 'Warning!',
+                        text: 'This theme is experimental and may cause problems when trying to create your bot. Are you sure you want to enable it?',
+                        icon: 'warning',
+                        showCancelButton: true,
+                        cancelButtonText: 'Cancel',
+                        confirmButtonText: 'Use this theme'
+                      }).then(async (result) => {
+                        if (!result.isConfirmed) return;
+                        localforage.setItem('utilitiesTheme', String(result));
+                      });
+                      break;
+                    case 'none':
+                      localforage.removeItem('utilitiesTheme');
+                      break;
+                    default:
+                      localforage.setItem('utilitiesTheme', String(result));
+                      break;
+                  }
+                }
+              });
+              break;
+          }
+        };
       });
-    },
-    runbot() {
+    }
+  });
+}
+function runbot() {
+  Swal.fire({
+    theme: document.querySelector('[data-bs-theme="light"]') ? 'light' : 'dark',
+    title: 'Start your bot?',
+    html: `<h6>You will have to manually stop your bot in Discord!</h6>You also might not get a response until the bot gets an error, or stops.`,
+    icon: 'warning',
+    showCancelButton: true,
+    cancelButtonText: 'Cancel',
+    confirmButtonText: 'Yes!'
+  }).then(async (result) => {
+    if (!result.isConfirmed) return;
+    console.log('johnathan: run the bot bro');
+    console.log('barry: mk lemme just package up the code they made');
+    console.log('johnathan: ok tell me when your done');
+    console.log('barry: ok');
+    const javascriptContent = instance.proxy.getWorkspaceCode();
+    const workspace = instance.proxy.$store.state.workspace;
+    const xmlContent = Blockly.Xml.domToPrettyText(Blockly.Xml.workspaceToDom(workspace));
+    function HasCustomBlocks() {
+      let epic = false;
+      workspace.getAllBlocks().forEach((block) => {
+        if (!epic && window.customBlocks.includes(block.type)) epic = true;
+      });
+      return epic;
+    }
+    if (javascriptContent.includes('process.env') || javascriptContent.includes('http.createServer((req, res) => {') || xmlContent.includes('block type="frost_webserver"') || xmlContent.includes('block type="frost_env"')) {
       Swal.fire({
         theme: document.querySelector('[data-bs-theme="light"]') ? 'light' : 'dark',
-        title: 'Start your bot?',
-        html: `<h6>You will have to manually stop your bot in Discord!</h6>You also might not get a response until the bot gets an error, or stops.`,
-        icon: 'warning',
-        showCancelButton: true,
-        cancelButtonText: 'Cancel',
-        confirmButtonText: 'Yes!'
-      }).then(async (result) => {
-        if (!result.isConfirmed) return;
-        console.log('johnathan: run the bot bro');
-        console.log('barry: mk lemme just package up the code they made');
-        console.log('johnathan: ok tell me when your done');
-        console.log('barry: ok');
-        const javascriptContent = this.getWorkspaceCode();
-        const workspace = this.$store.state.workspace;
-        const xmlContent = Blockly.Xml.domToPrettyText(Blockly.Xml.workspaceToDom(workspace));
-        function HasCustomBlocks() {
-          let epic = false;
-          workspace.getAllBlocks().forEach((block) => {
-            if (!epic && window.customBlocks.includes(block.type)) epic = true;
-          });
-          return epic;
-        }
-        if (javascriptContent.includes('process.env') || javascriptContent.includes('http.createServer((req, res) => {') || xmlContent.includes('block type="frost_webserver"') || xmlContent.includes('block type="frost_env"')) {
-          Swal.fire({
-            theme: document.querySelector('[data-bs-theme="light"]') ? 'light' : 'dark',
-            title: 'Your bot contains a replit block. Please remove it before continuing.',
-            text: 'You may have a process.env block or a webserver block placed somewhere.',
-            icon: 'error'
-          });
-          console.log('barry: ok so i finished but the user has incompatible blocks');
-          console.log('johnathan: damn');
-          console.error('barry and johnathan found replit blocks...');
-          return;
-        } else if (xmlContent.includes('block type="blank_code"') || xmlContent.includes('block type="s4d_eval"') || xmlContent.includes('block type="s4d_eval2"') || xmlContent.includes('block type="s4d_exec"') || xmlContent.includes('block type="jg_s4d_other_run_code_inside_file"')) {
-          Swal.fire({
-            theme: document.querySelector('[data-bs-theme="light"]') ? 'light' : 'dark',
-            title: 'Your bot contains blocks that run or insert code.',
-            text: 'Remove any "insert code" or "run code" blocks before running.',
-            icon: 'error'
-          });
-          console.log('barry: ok so i finished but the user has custom code blocks');
-          console.log('johnathan: damn');
-          console.error('barry and johnathan found insert or run code blocks...');
-          return;
-        } else if (xmlContent.includes('block type="simple_host_auth"')) {
-          Swal.fire({
-            theme: document.querySelector('[data-bs-theme="light"]') ? 'light' : 'dark',
-            title: 'Your bot contains blocks for Simple Host.',
-            text: 'Remove any "Simple Host Auth" blocks before running.',
-            icon: 'error'
-          });
-          console.log('barry: ok so i finished but the user uses simple host');
-          console.log('johnathan: LMAOOOOOOOOOOOOOOOOOOOOOOOO');
-          console.error('barry and johnathan found out you use simple host...');
-          return;
-        } else if (xmlContent.includes('block type="jg_express_start_website_then_using_port"')) {
-          Swal.fire({
-            theme: document.querySelector('[data-bs-theme="light"]') ? 'light' : 'dark',
-            title: 'Your bot contains blocks for starting websites.',
-            text: 'Remove any "start website" blocks before running.',
-            icon: 'error'
-          });
-          console.log('barry: ok so i finished but the user has website block');
-          console.log('johnathan: zamn');
-          console.error('barry and johnathan found out you have a website...');
-          return;
-        } else if (HasCustomBlocks()) {
-          Swal.fire({
-            theme: document.querySelector('[data-bs-theme="light"]') ? 'light' : 'dark',
-            title: 'Your bot contains custom blocks.',
-            text: 'Custom blocks are currently unsupported for the run button. Please remove them before continuing.',
-            icon: 'error'
-          });
-          console.log('barry: this mf got custom blocks');
-          console.log('johnathan: dayumm');
-          console.error('barry and johnathan found out you are epic gamer...');
-          return;
-        } else if (window.isInS4DDebugMode == true) {
-          Swal.fire({
-            theme: document.querySelector('[data-bs-theme="light"]') ? 'light' : 'dark',
-            title: 'S4D is currently in debug mode.',
-            text: 'Please disable debug mode to run your bot.',
-            icon: 'error'
-          });
-          console.log('barry: placeholder');
-          console.log('johnathan: placeholder');
-          console.error('placeholder');
-          return;
-        }
-        let api_key = process.env.VUE_APP_KEY;
-        let modifiedJScontent = javascriptContent.replaceAll('const S4D_APP_RUN_BUTTON = false', 'const S4D_APP_RUN_BUTTON = true');
-        console.log('barry: done');
-        console.log('johnathan: ok go send the post request');
-        console.log('barry: ok');
-        console.log('epic server: now going to be sending POST request to JeremyGamer13s dumb and insecure API!!1!1!!');
-        const requestOptions = {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            key: api_key,
-            code: modifiedJScontent,
-            update: '2'
-          })
-        };
-        try {
-          if (api_key == null) {
-            Swal.fire({
-              theme: document.querySelector('[data-bs-theme="light"]') ? 'light' : 'dark',
-              title: 'Cool! However..',
-              text: `The bot would have been sent,<br><aew3f2 style="color:#188DC8">but the server S4D is currently running on does not have an API key present.</aew3f2><br><br><p>Using Netlify? <a href="https://scratch-for-discord-469.vercel.app/">Click here to go to Vercel!</a></p><!--<br><h6 style="color:#188DC8">This menu popped up because the API key is not present.</h6>-->`,
-              info: 'info'
-            });
-            console.log('epic server: POST request pretended to be sent to JeremyGamer13s dumb and insecure API😀😁😀👍😁👍👍👍');
-            console.log('barry: technically done');
-            console.log('johnathan: nice, now lets get back to work');
-            console.log('Code that would have been sent:');
-            console.log(modifiedJScontent);
-            return;
-          }
-          fetch('https://469runtest.jeremygamer13.repl.co/?imbored=true', requestOptions).then(async (response) => {
-            console.log(response);
-            console.log('S4D sent a request, the response status code is', response.status);
-            if (response.status >= 300 && response.status < 400) {
-              console.log('epic server: oopsie poopsie something happen');
-              console.log('barry: idk something happen');
-              console.log('johnathan: thats not good but we cant do much');
-              console.log('barry: true :(');
-              Swal.fire({
-                theme: document.querySelector('[data-bs-theme="light"]') ? 'light' : 'dark',
-                title: 'Uhh..',
-                text: `Something may have gone wrong with the request. The server responded with status code ${String(response.status)}. You could check if your bot went online? You can also try to refresh.`,
-                icon: 'warning'
-              });
-            } else if (response.status >= 400) {
-              console.log('epic server: broken');
-              console.log('barry: bruh it broken');
-              console.log('johnathan: :(');
-              console.log('barry: :(');
-              let morestuffIDK = response;
-              response.text().then((repons) => {
-                Swal.fire({
-                  theme: document.querySelector('[data-bs-theme="light"]') ? 'light' : 'dark',
-                  title: 'Whoops!',
-                  text: `Something went wrong with the request. The server responded with status code <b>${String(morestuffIDK.status)}</b>. You may need to refresh the page or try again later as the server could be down.<br><br>Server Response:<br><code>${repons}</code>`,
-                  icon: 'error'
-                });
-              });
-            } else {
-              console.log('epic server: POST request sent to JeremyGamer13s dumb and insecure API😀😁😀👍😁👍👍👍');
-              console.log('barry: done');
-              console.log('johnathan: nice, now lets get back to work');
-              Swal.fire({
-                theme: document.querySelector('[data-bs-theme="light"]') ? 'light' : 'dark',
-                title: 'Nice!',
-                text: `Your bot should go online soon.`,
-                icon: 'success'
-              });
-            }
-          });
-        } catch (err) {
-          Swal.fire({
-            theme: document.querySelector('[data-bs-theme="light"]') ? 'light' : 'dark',
-            title: 'An error occurred!',
-            text: String(err),
-            icon: 'error'
-          });
-          console.log('*zapping sounds come from epic server*');
-          console.log('epic server: FUCK AHJGJEUYGE*&TIUG#*&IUKJNGUYEFJE(O');
-          console.log('barry: epic server what happened?');
-          console.log(`epic server: ${err}`);
-          console.log('johnathan: damn we gotta get back to work barry');
-          console.log('barry: sorry epic server but we gotta go for now');
-        }
+        title: 'Your bot contains a replit block. Please remove it before continuing.',
+        text: 'You may have a process.env block or a webserver block placed somewhere.',
+        icon: 'error'
       });
-    },
-    console() {
-      // const wrapper = document.createElement('div');
-      var temp1, temp2;
-      console.log('fetching RBS console...');
-      const showMenu = function (content) {
+      console.log('barry: ok so i finished but the user has incompatible blocks');
+      console.log('johnathan: damn');
+      console.error('barry and johnathan found replit blocks...');
+      return;
+    } else if (xmlContent.includes('block type="blank_code"') || xmlContent.includes('block type="s4d_eval"') || xmlContent.includes('block type="s4d_eval2"') || xmlContent.includes('block type="s4d_exec"') || xmlContent.includes('block type="jg_s4d_other_run_code_inside_file"')) {
+      Swal.fire({
+        theme: document.querySelector('[data-bs-theme="light"]') ? 'light' : 'dark',
+        title: 'Your bot contains blocks that run or insert code.',
+        text: 'Remove any "insert code" or "run code" blocks before running.',
+        icon: 'error'
+      });
+      console.log('barry: ok so i finished but the user has custom code blocks');
+      console.log('johnathan: damn');
+      console.error('barry and johnathan found insert or run code blocks...');
+      return;
+    } else if (xmlContent.includes('block type="simple_host_auth"')) {
+      Swal.fire({
+        theme: document.querySelector('[data-bs-theme="light"]') ? 'light' : 'dark',
+        title: 'Your bot contains blocks for Simple Host.',
+        text: 'Remove any "Simple Host Auth" blocks before running.',
+        icon: 'error'
+      });
+      console.log('barry: ok so i finished but the user uses simple host');
+      console.log('johnathan: LMAOOOOOOOOOOOOOOOOOOOOOOOO');
+      console.error('barry and johnathan found out you use simple host...');
+      return;
+    } else if (xmlContent.includes('block type="jg_express_start_website_then_using_port"')) {
+      Swal.fire({
+        theme: document.querySelector('[data-bs-theme="light"]') ? 'light' : 'dark',
+        title: 'Your bot contains blocks for starting websites.',
+        text: 'Remove any "start website" blocks before running.',
+        icon: 'error'
+      });
+      console.log('barry: ok so i finished but the user has website block');
+      console.log('johnathan: zamn');
+      console.error('barry and johnathan found out you have a website...');
+      return;
+    } else if (HasCustomBlocks()) {
+      Swal.fire({
+        theme: document.querySelector('[data-bs-theme="light"]') ? 'light' : 'dark',
+        title: 'Your bot contains custom blocks.',
+        text: 'Custom blocks are currently unsupported for the run button. Please remove them before continuing.',
+        icon: 'error'
+      });
+      console.log('barry: this mf got custom blocks');
+      console.log('johnathan: dayumm');
+      console.error('barry and johnathan found out you are epic gamer...');
+      return;
+    } else if (window.isInS4DDebugMode == true) {
+      Swal.fire({
+        theme: document.querySelector('[data-bs-theme="light"]') ? 'light' : 'dark',
+        title: 'S4D is currently in debug mode.',
+        text: 'Please disable debug mode to run your bot.',
+        icon: 'error'
+      });
+      console.log('barry: placeholder');
+      console.log('johnathan: placeholder');
+      console.error('placeholder');
+      return;
+    }
+    let api_key = process.env.VUE_APP_KEY;
+    let modifiedJScontent = javascriptContent.replaceAll('const S4D_APP_RUN_BUTTON = false', 'const S4D_APP_RUN_BUTTON = true');
+    console.log('barry: done');
+    console.log('johnathan: ok go send the post request');
+    console.log('barry: ok');
+    console.log('epic server: now going to be sending POST request to JeremyGamer13s dumb and insecure API!!1!1!!');
+    const requestOptions = {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        key: api_key,
+        code: modifiedJScontent,
+        update: '2'
+      })
+    };
+    try {
+      if (api_key == null) {
         Swal.fire({
           theme: document.querySelector('[data-bs-theme="light"]') ? 'light' : 'dark',
-          title: 'Public Error Console (used by the Run Button)',
-          html: content,
-          showCancelButton: true,
-          showConfirmButton: false,
-          cancelButtonText: 'Close menu'
+          title: 'Cool! However..',
+          text: `The bot would have been sent,<br><aew3f2 style="color:#188DC8">but the server S4D is currently running on does not have an API key present.</aew3f2><br><br><p>Using Netlify? <a href="https://scratch-for-discord-469.vercel.app/">Click here to go to Vercel!</a></p><!--<br><h6 style="color:#188DC8">This menu popped up because the API key is not present.</h6>-->`,
+          info: 'info'
         });
-      };
-      try {
-        fetch('https://469runtest.jeremygamer13.repl.co/console')
-          .then((response) => response.json())
-          .then(async (data) => {
-            var serverResponse = 'No response from the RBS... maybe try again later?';
-            temp1 = String(data.code).replaceAll('□', '\n');
-            temp2 = String(temp1).replaceAll('▣', '"');
-            serverResponse = temp2;
-            const errors = document.createElement('p');
-            errors.appendChild(document.createTextNode(serverResponse));
-            showMenu(errors);
+        console.log('epic server: POST request pretended to be sent to JeremyGamer13s dumb and insecure API😀😁😀👍😁👍👍👍');
+        console.log('barry: technically done');
+        console.log('johnathan: nice, now lets get back to work');
+        console.log('Code that would have been sent:');
+        console.log(modifiedJScontent);
+        return;
+      }
+      fetch('https://469runtest.jeremygamer13.repl.co/?imbored=true', requestOptions).then(async (response) => {
+        console.log(response);
+        console.log('S4D sent a request, the response status code is', response.status);
+        if (response.status >= 300 && response.status < 400) {
+          console.log('epic server: oopsie poopsie something happen');
+          console.log('barry: idk something happen');
+          console.log('johnathan: thats not good but we cant do much');
+          console.log('barry: true :(');
+          Swal.fire({
+            theme: document.querySelector('[data-bs-theme="light"]') ? 'light' : 'dark',
+            title: 'Uhh..',
+            text: `Something may have gone wrong with the request. The server responded with status code ${String(response.status)}. You could check if your bot went online? You can also try to refresh.`,
+            icon: 'warning'
           });
-      } catch (err) {
+        } else if (response.status >= 400) {
+          console.log('epic server: broken');
+          console.log('barry: bruh it broken');
+          console.log('johnathan: :(');
+          console.log('barry: :(');
+          let morestuffIDK = response;
+          response.text().then((repons) => {
+            Swal.fire({
+              theme: document.querySelector('[data-bs-theme="light"]') ? 'light' : 'dark',
+              title: 'Whoops!',
+              text: `Something went wrong with the request. The server responded with status code <b>${String(morestuffIDK.status)}</b>. You may need to refresh the page or try again later as the server could be down.<br><br>Server Response:<br><code>${repons}</code>`,
+              icon: 'error'
+            });
+          });
+        } else {
+          console.log('epic server: POST request sent to JeremyGamer13s dumb and insecure API😀😁😀👍😁👍👍👍');
+          console.log('barry: done');
+          console.log('johnathan: nice, now lets get back to work');
+          Swal.fire({
+            theme: document.querySelector('[data-bs-theme="light"]') ? 'light' : 'dark',
+            title: 'Nice!',
+            text: `Your bot should go online soon.`,
+            icon: 'success'
+          });
+        }
+      });
+    } catch (err) {
+      Swal.fire({
+        theme: document.querySelector('[data-bs-theme="light"]') ? 'light' : 'dark',
+        title: 'An error occurred!',
+        text: String(err),
+        icon: 'error'
+      });
+      console.log('*zapping sounds come from epic server*');
+      console.log('epic server: FUCK AHJGJEUYGE*&TIUG#*&IUKJNGUYEFJE(O');
+      console.log('barry: epic server what happened?');
+      console.log(`epic server: ${err}`);
+      console.log('johnathan: damn we gotta get back to work barry');
+      console.log('barry: sorry epic server but we gotta go for now');
+    }
+  });
+}
+function console() {
+  var temp1, temp2;
+  console.log('fetching RBS console...');
+  const showMenu = function (content) {
+    Swal.fire({
+      theme: document.querySelector('[data-bs-theme="light"]') ? 'light' : 'dark',
+      title: 'Public Error Console (used by the Run Button)',
+      html: content,
+      showCancelButton: true,
+      showConfirmButton: false,
+      cancelButtonText: 'Close menu'
+    });
+  };
+  try {
+    fetch('https://469runtest.jeremygamer13.repl.co/console')
+      .then((response) => response.json())
+      .then(async (data) => {
         var serverResponse = 'No response from the RBS... maybe try again later?';
-        console.warn('damn, RBS went offline or somethin?');
-        console.warn(err);
+        temp1 = String(data.code).replaceAll('□', '\n');
+        temp2 = String(temp1).replaceAll('▣', '"');
+        serverResponse = temp2;
         const errors = document.createElement('p');
         errors.appendChild(document.createTextNode(serverResponse));
         showMenu(errors);
-      }
-    },
-    changeFileName() {
-      let oldFileName = document.getElementById('docName').textContent;
-      let fileName = prompt("Please enter your new document's name:", oldFileName);
-      if (fileName.length != 0) {
-        document.getElementById('docName').textContent = fileName;
-        document.title = `Scratch For Discord - ${document.getElementById('docName').textContent}`;
-      }
-    },
-    changeTheme() {
-      let theme = localStorage.getItem('theme') === 'dark' ? 'light' : 'dark';
-      localStorage.setItem('theme', theme);
-      document.querySelector('html').setAttribute('data-bs-theme', theme);
-    }
+      });
+  } catch (err) {
+    var serverResponse = 'No response from the RBS... maybe try again later?';
+    console.warn('damn, RBS went offline or somethin?');
+    console.warn(err);
+    const errors = document.createElement('p');
+    errors.appendChild(document.createTextNode(serverResponse));
+    showMenu(errors);
   }
-};
-if (localStorage.getItem('theme') == null) localStorage.setItem('theme', 'dark');
-document.querySelector('html').setAttribute('data-bs-theme', localStorage.getItem('theme'));
+}
+function changeFileName() {
+  let docName = document.getElementById('docName');
+  let fileName = prompt("Please enter your new document's name:", docName.textContent);
+  if (fileName.length === 0) return;
+  docName.textContent = fileName;
+  document.title = `Scratch For Discord - ${docName.textContent}`;
+}
+function changeTheme() {
+  let theme = localStorage.getItem('theme') === 'dark' ? 'light' : 'dark';
+  localStorage.setItem('theme', theme);
+  document.querySelector('html').setAttribute('data-bs-theme', theme);
+}
 </script>
 
 <style>
+.navbar-nav > li {
+  font-size: small;
+}
+.navbar-nav > button {
+  border-right-color: rgb(22, 23, 25);
+  border-radius: 0em;
+}
 .collapse.navbar-collapse:has(dialog[open]) {
   display: flex !important;
 }

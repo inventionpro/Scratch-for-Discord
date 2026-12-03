@@ -474,7 +474,6 @@ ${CATEGORYCONTENT}`
       svgToPng(data, width, height, callback);
     }
 
-    this.setLanguage(this.$store.state.blocklyLocale);
     const options = this.$props.options || {};
     options.toolbox = this.$refs['blocklyToolbox'];
     theme.setFontStyle({ family: 'sans-serif' });
