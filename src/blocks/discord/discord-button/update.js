@@ -14,7 +14,7 @@ const blockData = {
     {
       type: 'input_value',
       name: 'BUTTON',
-      check: ['ButtonRow', 'ButtonMenu']
+      check: Types.ActionRow
     },
     {
       type: 'input_dummy'

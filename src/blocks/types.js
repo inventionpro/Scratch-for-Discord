@@ -20,16 +20,20 @@ export const Types = {
   Emoji: ['Emoji'],
   Sticker: ['Sticker'],
   Embed: ['Embed'],
-  //ActionRow: ['ActionRow'], // Also known as: Component type 1
-  //Button: ['Button'], // Also known as: Component type 2
   Message: ['Message'],
-  MessagePayload: ['Embed'],
-  MessageContent: ['String', 'Number', 'Embed'],
+  MessagePayload: ['Embed', 'ComponentsV2'],
+  MessageContent: ['String', 'Number', 'Embed', 'ComponentsV2'],
   Webhook: ['Webhook'],
   Channel: ['Channel'],
   Role: ['Role'],
   Invite: ['Invite'],
-  Server: ['Server']
+  Server: ['Server'],
+
+  // Components
+  ComponentsV2: ['ComponentsV2'],
+  ActionRow: ['ActionRow'],
+  Button: ['Button'],
+  ButtonStyle: ['ButtonStyle']
 };
 
 export function T(...args) {

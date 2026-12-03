@@ -1,14 +1,13 @@
 import * as Blockly from 'blockly/core';
 import { javascriptGenerator } from 'blockly/javascript';
-import { Types } from '../../types.js';
+import { Types } from '../types.js';
 
-const blockName = 'button_guild';
+const blockName = 'comp_button_guild';
 const blockData = {
-  message0: '%{BKY_B_GUILD}',
+  message0: '%{BKY_COMP_BUTTON_SERVER}',
   colour: '#D85E47',
   output: Types.Server,
-  tooltip: '',
-  helpUrl: ''
+  tooltip: '%{BKY_COMP_BUTTON_SERVER_TOOLTIP}'
 };
 
 Blockly.Blocks[blockName] = {

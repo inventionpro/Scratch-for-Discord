@@ -6,7 +6,7 @@ export default `<xml xmlns="https://developers.google.com/blockly/xml">
     </shadow>
   </value>
 </block>
-<block type="on_real_button" x="179" y="115">
+<block type="comp_button_interaction" x="179" y="115">
   <statement name="STATEMENTS">
     <block type="make_ahq_button">
       <value name="button name">

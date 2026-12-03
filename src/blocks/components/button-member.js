@@ -1,14 +1,13 @@
 import * as Blockly from 'blockly/core';
 import { javascriptGenerator } from 'blockly/javascript';
-import { Types } from '../../types.js';
+import { Types } from '../types.js';
 
-const blockName = 'id_btn_clkr';
+const blockName = 'comp_button_member';
 const blockData = {
-  message0: 'button member',
-  colour: '#33cc00',
+  message0: '%{BKY_COMP_BUTTON_MEMBER}',
+  colour: '#187795',
   output: Types.Member,
-  tooltip: 'The member who clicked the button.',
-  helpUrl: ''
+  tooltip: '%{BKY_COMP_BUTTON_MEMBER_TOOLTIP}'
 };
 
 Blockly.Blocks[blockName] = {
@@ -18,5 +17,5 @@ Blockly.Blocks[blockName] = {
 };
 
 javascriptGenerator.forBlock[blockName] = () => {
-  return ['i.member', javascriptGenerator.ORDER_NONE];
+  return ['interaction.member', javascriptGenerator.ORDER_NONE];
 };

@@ -1,6 +1,6 @@
 import * as Blockly from 'blockly/core';
 import { javascriptGenerator } from 'blockly/javascript';
-import { T, Types } from '../../types.js';
+import { Types } from '../../types.js';
 
 const blockName = 's4d_send_button';
 const blockData = {
@@ -9,7 +9,7 @@ const blockData = {
     {
       type: 'input_value',
       name: 'BUTTON',
-      check: ['ButtonRow', 'ButtonMenu']
+      check: Types.ActionRow
     },
     {
       type: 'input_value',

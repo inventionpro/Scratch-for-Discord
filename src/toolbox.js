@@ -220,9 +220,7 @@ export default (favorites) => {
     <block type="text_append">
       <field name="VAR" id="X4zy!98/2$-ur;|L{NlX">item</field>
       <value name="TEXT">
-        <shadow type="text">
-          <field name="TEXT"/>
-        </shadow>
+        <shadow type="text"/>
       </value>
     </block>
     <block type="text_length">
@@ -271,9 +269,7 @@ export default (favorites) => {
     </block>
     <block type="text_isEmpty">
       <value name="VALUE">
-        <shadow type="text">
-          <field name="TEXT"/>
-        </shadow>
+        <shadow type="text"/>
       </value>
     </block>
     <block type="text_indexOf">
@@ -491,9 +487,7 @@ export default (favorites) => {
         </shadow>
       </value>
     </block>
-    <block type="blank">
-      <field name="TEXT"/>
-    </block>
+    <block type="blank"/>
   </category>
   <category name="Functions" colour="#995ba5" custom="PROCEDURE"/>
   <category name="Collections" colour="#a354b3">
@@ -778,15 +772,9 @@ export default (favorites) => {
     <block type="gsa_function_item_runer">
       <mutation xmlns="http://www.w3.org/1999/xhtml" inputs="null" return="false"/>
     </block>
-    <block type="blank_code">
-      <field name="TEXT"/>
-    </block>
-    <block type="blank_code_output">
-      <field name="TEXT"/>
-    </block>
-    <block type="blank_code_float">
-      <field name="TEXT"/>
-    </block>
+    <block type="blank_code"/>
+    <block type="blank_code_output"/>
+    <block type="blank_code_float"/>
     <block type="s4d_eval"/>
     <block type="s4d_eval2"/>
     <block type="s4d_exec"/>
@@ -1135,9 +1123,7 @@ export default (favorites) => {
     <label text="Find a thread"/>
     <block type="s4d_thread_get_then">
       <value name="ID">
-        <shadow type="text">
-          <field name="TEXT"/>
-        </shadow>
+        <shadow type="text"/>
       </value>
       <value name="CHANNEL">
         <block type="s4d_message_channel"/>
@@ -1453,26 +1439,18 @@ export default (favorites) => {
       <block type="frost_slash_register"/>
       <block type="frost_slash_command">
         <value name="NAME">
-          <shadow type="text">
-            <field name="TEXT"/>
-          </shadow>
+          <shadow type="text"/>
         </value>
         <value name="DESC">
-          <shadow type="text">
-            <field name="TEXT"/>
-          </shadow>
+          <shadow type="text"/>
         </value>
       </block>
       <block type="gsa_frost_slash_options">
         <value name="NAME">
-          <shadow type="text">
-            <field name="TEXT"/>
-          </shadow>
+          <shadow type="text"/>
         </value>
         <value name="DESC">
-          <shadow type="text">
-            <field name="TEXT"/>
-          </shadow>
+          <shadow type="text"/>
         </value>
         <value name="REQUIRED">
           <shadow type="logic_boolean">
@@ -1482,14 +1460,10 @@ export default (favorites) => {
       </block>
       <block type="frost_slash_choices">
         <value name="NAME">
-          <shadow type="text">
-            <field name="TEXT"/>
-          </shadow>
+          <shadow type="text"/>
         </value>
         <value name="OPTION_NAME">
-          <shadow type="text">
-            <field name="TEXT"/>
-          </shadow>
+          <shadow type="text"/>
         </value>
       </block>
       <label text="Handling slash commands:"/>
@@ -1516,108 +1490,27 @@ export default (favorites) => {
     </category>
     <category name="Buttons" colour="#c847ff">
       <category name="AHQ" colour="#c847ff">
-        <label text="Buttons"/>
-        <label text="Event"/>
-        <block type="on_real_button"/>
-        <label text="Button Information"/>
-        <block type="id_btn_srv"/>
-        <block type="id_btn_ch"/>
-        <block type="id_btn_clkr"/>
-        <block type="id_btn_ahq"/>
-        <label text="Embed Information"/>
-        <block type="embed_send_round">
-          <value name="Label">
-            <shadow type="text">
-              <field name="TEXT"/>
-            </shadow>
-          </value>
-        </block>
         <label text="Button Actions"/>
         <block type="updte_ahq_button"/>
         <block type="rply_ahq_button"/>
         <label text="Send button"/>
         <block type="snd_ahq_button"/>
-        <label text="Button Creation Stuff"/>
-        <block type="make_ahq_button"/>
-        <block type="style_ahq_button"/>
-        <block type="label_ahq_button"/>
-        <block type="emoji_ahq_button"/>
-        <block type="url_ahq_button"/>
-        <block type="d_ahq_button"/>
-        <label text="⠀"/>
       </category>
       <category name="Jose" colour="#c847ff">
         <label text="%{BKY_BUTTON_EVENT}"/>
         <block type="s4d_on_click"/>
         <label text="%{BKY_BUTTON_EVENT_BLOCKS}"/>
-        <block type="s4d_button_click_id"/>
-        <block type="jose_jg_buttons_s4d_button_message"/>
         <block type="s4d_button_think"/>
         <block type="s4d_button_reply"/>
         <block type="s4d_button_edit"/>
         <block type="s4d_button_delete_reply"/>
         <block type="s4d_update"/>
-        <label text="%{BKY_BUTTON_BLOCKS}"/>
-        <block type="s4d_send_button"/>
-        <block type="s4d_button_style"/>
-        <block type="s4d_button_row"/>
-        <block type="s4d_message_row_block"/>
       </category>
       <category name="MrRedo" colour="#c847ff">
-        <label text="Buttons"/>
-        <label text="%{BKY_T_EDI}"/>
-        <block type="on_button"/>
-        <label text="%{BKY_T_BS}"/>
-        <block type="button_id"/>
-        <block type="button_author"/>
-        <block type="button_channel"/>
-        <block type="button_guild"/>
-        <block type="b_style"/>
-        <label text="Reply and edit and send embed"/>
         <block type="b_send_msg"/>
         <block type="button_reply"/>
         <block type="button_edit"/>
-        <block type="send_m_embed_string"/>
-        <label text="%{BKY_T_CB}"/>
-        <block type="b_create">
-          <value name="B_NAME">
-            <shadow type="text">
-              <field name="TEXT">button_name</field>
-            </shadow>
-          </value>
-        </block>
-        <label text="%{BKY_T_BR}"/>
-        <block type="b_row">
-          <value name="BUTTON_NAME">
-            <shadow type="text">
-              <field name="TEXT">name</field>
-            </shadow>
-          </value>
-        </block>
-        <block type="b_row_comp">
-          <value name="BUTTON">
-            <shadow type="text">
-              <field name="TEXT"/>
-            </shadow>
-          </value>
-        </block>
       </category>
-    </category>
-    <category name="Menus" colour="#c847ff">
-      <label text="%{BKY_BUTTON_EVENT}"/>
-      <block type="s4d_on_menu_click"/>
-      <label text="%{BKY_BUTTON_EVENT_BLOCKS}"/>
-      <block type="s4d_menu_value"/>
-      <block type="s4d_menu_click_id"/>
-      <block type="s4d_menu_reply"/>
-      <block type="s4d_button_think"/>
-      <block type="s4d_button_edit"/>
-      <block type="s4d_button_delete_reply"/>
-      <block type="s4d_send_button"/>
-      <block type="s4d_update"/>
-      <label text="%{BKY_BUTTON_BLOCKS}"/>
-      <block type="s4d_button_menu"/>
-      <block type="s4d_message_menu_block"/>
     </category>
     <category name="Context Menus" colour="#c847ff">
       <label text="Context menus"/>
@@ -1644,9 +1537,7 @@ export default (favorites) => {
         <block type="on_real_form"/>
         <block type="embed_send_round">
           <value name="Label">
-            <shadow type="text">
-              <field name="TEXT"/>
-            </shadow>
+            <shadow type="text"/>
           </value>
         </block>
         <block type="ahq_ahq_ahq_modal"/>
@@ -1672,6 +1563,63 @@ export default (favorites) => {
         <block type="gsa_modal_text"/>
         <block type="gsa_modal_send"/>
       </category>
+    </category>
+  </category>
+  <category name="%{BKY_CATEGORY_COMPONENTS}" colour="#2361d3">
+    <category name="%{BKY_CATEGORY_COMPONENTS_BASE}" colour="#215ac4">
+      <label text="%{BKY_LABEL_COMPONENTS_BASE}"/>
+      <block type="comp_sender"/>
+      <block type="comp_text_display">
+        <value name="TEXT">
+          <shadow type="text">
+            <field name="TEXT">Some *markdown* text</field>
+          </shadow>
+        </value>
+      </block>
+      <block type="comp_separator"/>
+      <block type="comp_container"/>
+      <block type="comp_section"/>
+      <block type="comp_thumbnail">
+        <value name="URL">
+          <shadow type="text"/>
+        </value>
+      </block>
+      <block type="comp_file">
+        <value name="NAME">
+          <shadow type="text">
+            <field name="TEXT">file.png</field>
+          </shadow>
+        </value>
+      </block>
+    </category>
+    <category name="%{BKY_CATEGORY_COMPONENTS_BUTTONS}" colour="#1F53B5">
+      <label text="%{BKY_LABEL_COMPONENTS_BUTTONS_EVENT}"/>
+      <block type="comp_button_interaction"/>
+      <block type="comp_button_id"/>
+      <block type="comp_button_member"/>
+      <block type="comp_button_channel"/>
+      <block type="comp_button_guild"/>
+      <block type="comp_button_message"/>
+      <label text="%{BKY_LABEL_COMPONENTS_BUTTONS_ROW}"/>
+      <block type="comp_action_row"/>
+      <block type="comp_action_row_sender"/>
+      <label text="%{BKY_LABEL_COMPONENTS_BUTTONS_BUTTON}"/>
+      <block type="comp_button"/>
+      <block type="comp_button_style"/>
+    </category>
+    <category name="%{BKY_CATEGORY_COMPONENTS_SELECT}" colour="#1D4CA6">
+      <label text="%{BKY_LABEL_COMPONENTS_SELECT_ROW}"/>
+      <block type="comp_action_row"/>
+      <block type="comp_action_row_sender"/>
+      <label text="%{BKY_LABEL_COMPONENTS_SELECT_SELECT}"/>
+      <block type="comp_string_select"/>
+      <block type="comp_select_option"/>
+      <block type="comp_mention_select"/>
+      <block type="comp_channel_select"/>
+      <block type="comp_select_default"/>
+    </category>
+    <category name="%{BKY_CATEGORY_COMPONENTS_MODAL}" colour="#1B4597" hidden="true">
+      <label text="modals"/>
     </category>
   </category>
   <category name="Utilities" colour="#03b6fc">
@@ -1788,9 +1736,7 @@ export default (favorites) => {
     <block type="s4d_set_server_name"/>
     <block type="set_server_something">
       <value name="reason">
-        <shadow type="text">
-          <field name="TEXT"/>
-        </shadow>
+        <shadow type="text"/>
       </value>
     </block>
     <block type="explicit_content_filter"/>
@@ -2312,28 +2258,20 @@ export default (favorites) => {
       </block>
       <block type="jg_express_website_set_header_to">
         <value name="HEADER">
-          <shadow type="text">
-            <field name="TEXT"/>
-          </shadow>
+          <shadow type="text"/>
         </value>
         <value name="VALUE">
-          <shadow type="text">
-            <field name="TEXT"/>
-          </shadow>
+          <shadow type="text"/>
         </value>
       </block>
       <block type="jg_express_website_query_item_parameter">
         <value name="ITEM">
-          <shadow type="text">
-            <field name="TEXT"/>
-          </shadow>
+          <shadow type="text"/>
         </value>
       </block>
       <block type="jg_express_website_post_request_item">
         <value name="ITEM">
-          <shadow type="text">
-            <field name="TEXT"/>
-          </shadow>
+          <shadow type="text"/>
         </value>
       </block>
     </category>
@@ -3364,9 +3302,7 @@ export default (favorites) => {
       </block>
       <block type="qdb_add_data">
         <value name="COUNT">
-          <shadow type="math_number">
-            <field name="TEXT">hello</field>
-          </shadow>
+          <shadow type="math_number"/>
         </value>
         <value name="KEY">
           <shadow type="text">
@@ -3377,7 +3313,7 @@ export default (favorites) => {
       <block type="qdb_subtract">
         <value name="COUNT">
           <shadow type="math_number">
-            <field name="TEXT">1</field>
+            <field name="NUM">1</field>
           </shadow>
         </value>
         <value name="KEY">
