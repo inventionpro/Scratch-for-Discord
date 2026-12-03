@@ -6,7 +6,7 @@ import { Types } from '../../types.js';
 
 const BORDER_FIELDS = ['STYLE', 'LABEL', 'EMOJI', 'URL', 'CUSTOM_ID', 'DISABLED'];
 
-const BORDER_TYPES = ['ButtonStyle', Types.String, Types.String, Types.String, Types.String, Types.Boolean];
+const BORDER_TYPES = [Types.ButtonStyle, Types.String, Types.String, Types.String, Types.String, Types.Boolean];
 
 const s4d_message_row_block = {
   message0: '%{BKY_MESSAGE_ROW_BLOCK}',

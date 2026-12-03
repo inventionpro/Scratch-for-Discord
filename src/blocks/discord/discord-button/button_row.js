@@ -1,5 +1,6 @@
 import * as Blockly from 'blockly/core';
 import { javascriptGenerator } from 'blockly/javascript';
+import { Types } from '../../types.js';
 
 const blockName = 's4d_button_row';
 const blockData = {
@@ -14,7 +15,7 @@ const blockData = {
     }
   ],
   colour: '#4C97FF',
-  output: 'ButtonRow'
+  output: Types.ActionRow
 };
 
 Blockly.Blocks[blockName] = {
@@ -27,7 +28,7 @@ javascriptGenerator.forBlock[blockName] = (block) => {
   const statements = javascriptGenerator.statementToCode(block, 'BUTTONS');
   return [
     `new Discord.ActionRowBuilder()
-  .addComponents(${statements})`,
+.addComponents(${statements})`,
     javascriptGenerator.ORDER_NONE
   ];
 };

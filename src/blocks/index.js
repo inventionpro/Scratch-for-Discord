@@ -4,6 +4,7 @@ import './better_music';
 import './captcha';
 import './charts';
 import './collections';
+import './components';
 import './cooldown';
 import './dashboard';
 import './database';

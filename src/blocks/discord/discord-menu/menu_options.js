@@ -1,6 +1,6 @@
 import * as Blockly from 'blockly/core';
 import { javascriptGenerator } from 'blockly/javascript';
-import { T, Types } from '../../types.js';
+import { Types } from '../../types.js';
 
 const blockName = 's4d_button_menu';
 const blockData = {
@@ -17,12 +17,12 @@ const blockData = {
     {
       type: 'input_value',
       name: 'ID',
-      check: T(Types.String, Types.Number)
+      check: Types.String
     },
     {
       type: 'input_value',
       name: 'PLACEHOLDER',
-      check: T(Types.String, Types.Number)
+      check: Types.String
     },
     {
       type: 'input_value',
@@ -31,7 +31,7 @@ const blockData = {
     }
   ],
   colour: '#4C97FF',
-  output: 'ButtonMenu'
+  output: Types.ActionRow
 };
 
 Blockly.Blocks[blockName] = {

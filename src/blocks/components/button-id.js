@@ -1,14 +1,13 @@
 import * as Blockly from 'blockly/core';
 import { javascriptGenerator } from 'blockly/javascript';
-import { Types } from '../../types.js';
+import { Types } from '../types.js';
 
-const blockName = 'id_btn_srv';
+const blockName = 'comp_button_id';
 const blockData = {
-  message0: 'button server',
-  colour: '#33cc00',
-  output: Types.Server,
-  tooltip: 'The server the buttons were posted in.',
-  helpUrl: ''
+  message0: '%{BKY_COMP_BUTTON_ID}',
+  colour: '#5BA58C',
+  output: Types.String,
+  tooltip: '%{BKY_COMP_BUTTON_ID_TOOLTIP}'
 };
 
 Blockly.Blocks[blockName] = {
@@ -18,5 +17,5 @@ Blockly.Blocks[blockName] = {
 };
 
 javascriptGenerator.forBlock[blockName] = () => {
-  return ['i.guild', javascriptGenerator.ORDER_NONE];
+  return ['interaction.customId', javascriptGenerator.ORDER_NONE];
 };

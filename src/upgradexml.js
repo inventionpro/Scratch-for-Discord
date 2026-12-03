@@ -16,7 +16,17 @@ const TypeToField = {
   s4d_mentioned_role: 'roles',
   reply_mentioned_member: 'members',
   reply_mentioned_channel: 'channels',
-  reply_mentioned_role: 'roles'
+  reply_mentioned_role: 'roles',
+  on_button: 'comp_button_interaction',
+  on_real_button: 'comp_button_interaction',
+  button_author: 'comp_button_member',
+  button_channel: 'comp_button_channel',
+  button_guild: 'comp_button_guild',
+  button_id: 'comp_button_id',
+  id_btn_clkr: 'comp_button_member',
+  id_btn_ch: 'comp_button_channel',
+  id_btn_srv: 'comp_button_guild',
+  id_btn_ahq: 'comp_button_id'
 };
 const UpgradeField = {
   set_verification_level: {
@@ -34,7 +44,8 @@ const UpgradeField = {
   default_notif_lvl: {
     ALL_MESSAGES: 'AllMessages',
     ONLY_MENTIONS: 'OnlyMentions'
-  }
+  },
+  button_style: ['', 'Primary', 'Secondary', 'Success', 'Danger', 'Link', 'Premium']
 };
 
 export default function upgradeXml(xml) {
@@ -156,6 +167,14 @@ export default function upgradeXml(xml) {
   <shadow type="${orig.startsWith('reply_') ? 'reply_m' : 'M'}essage"/>
 </value>`
     );
+  });
+  // Upgrade some component stuff
+  xml.querySelectorAll('block[type="b_style"],block[type="s4d_button_style"]').forEach((block) => {
+    block.setAttribute('type', 'comp_button_style');
+    block.querySelector('field').innerText = UpgradeField.button_style[block.querySelector('field').innerText];
+  });
+  xml.querySelectorAll('block[type="on_button"],block[type="on_real_button"],block[type="button_author"],block[type="button_channel"],block[type="button_guild"],block[type="button_id"],block[type="id_btn_clkr"],block[type="id_btn_ch"],block[type="id_btn_srv"],block[type="id_btn_ahq"]').forEach((block) => {
+    block.setAttribute('type', TypeToField[block.getAttribute('type')]);
   });
   // To v14
   xml.querySelectorAll('block[type="set_verification_level"],block[type="explicit_content_filter"],block[type="default_notif_lvl"]').forEach((block) => {

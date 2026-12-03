@@ -1,14 +1,13 @@
 import * as Blockly from 'blockly/core';
 import { javascriptGenerator } from 'blockly/javascript';
-import { Types } from '../../types.js';
+import { Types } from '../types.js';
 
-const blockName = 'button_channel';
+const blockName = 'comp_button_channel';
 const blockData = {
-  message0: '%{BKY_B_CHANNEL}',
+  message0: '%{BKY_COMP_BUTTON_CHANNEL}',
   colour: '#a55b80',
   output: Types.Channel,
-  tooltip: '',
-  helpUrl: ''
+  tooltip: '%{BKY_COMP_BUTTON_CHANNEL_TOOLTIP}'
 };
 
 Blockly.Blocks[blockName] = {
