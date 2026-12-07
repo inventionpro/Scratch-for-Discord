@@ -43,7 +43,8 @@ const languages = {
   pt: customLocalePT
 };
 
-let locale = localStorage.getItem('blocklyLocale') ?? (languages[navigator.language.split('-')[0]]?.websiteMessages ? navigator.language.split('-')[0] : 'en');
+// v Other locales are way too broken to show for now
+let locale = 'en'; // localStorage.getItem('blocklyLocale') ?? (languages[navigator.language.split('-')[0]]?.websiteMessages ? navigator.language.split('-')[0] : 'en');
 const i18n = createI18n({
   legacy: true,
   globalInjection: true,
