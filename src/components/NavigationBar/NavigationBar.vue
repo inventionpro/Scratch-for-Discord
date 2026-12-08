@@ -1230,40 +1230,6 @@ function runbot() {
     }
   });
 }
-function console() {
-  var temp1, temp2;
-  console.log('fetching RBS console...');
-  const showMenu = function (content) {
-    Swal.fire({
-      theme: document.querySelector('[data-bs-theme="light"]') ? 'light' : 'dark',
-      title: 'Public Error Console (used by the Run Button)',
-      html: content,
-      showCancelButton: true,
-      showConfirmButton: false,
-      cancelButtonText: 'Close menu'
-    });
-  };
-  try {
-    fetch('https://469runtest.jeremygamer13.repl.co/console')
-      .then((response) => response.json())
-      .then(async (data) => {
-        var serverResponse = 'No response from the RBS... maybe try again later?';
-        temp1 = String(data.code).replaceAll('□', '\n');
-        temp2 = String(temp1).replaceAll('▣', '"');
-        serverResponse = temp2;
-        const errors = document.createElement('p');
-        errors.appendChild(document.createTextNode(serverResponse));
-        showMenu(errors);
-      });
-  } catch (err) {
-    var serverResponse = 'No response from the RBS... maybe try again later?';
-    console.warn('damn, RBS went offline or somethin?');
-    console.warn(err);
-    const errors = document.createElement('p');
-    errors.appendChild(document.createTextNode(serverResponse));
-    showMenu(errors);
-  }
-}
 function changeFileName() {
   let docName = document.getElementById('docName');
   let fileName = prompt("Please enter your new document's name:", docName.textContent);
